@@ -28,7 +28,7 @@
     "https://ie-um.com/images/w/winter-seorak-1800.webp"
   ],
   "datePublished": "2026-10-27",
-  "dateModified": "2026-11-23",
+  "dateModified": "2026-11-30",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://ie-um.com/guides/first-snow-korea"
@@ -86,6 +86,22 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does it snow in Korea?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Snow falls across most of Korea from late November to March. The mountains of Gangwon see the most, with about 57 days of snow a year at Daegwallyeong near the PyeongChang ski resorts. Seoul sees about 24, and Busan and the south coast very few. On Jeju, Hallasan turns white most winters while the coast rarely holds snow."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it snow in Seoul?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, on about 24 days a year on average, most often from December to February, and January is the snowiest month. The first snow usually comes around 20 November. Falls are mostly light, a few centimetres that settle for a day or two, so for deep snow, head to the mountains of Gangwon."
+      }
+    },
     {
       "@type": "Question",
       "name": "When does Seoul usually get its first snow?",
@@ -406,6 +422,7 @@
   .sf-field input{background:transparent;border:0;border-bottom:1px solid rgba(35,36,31,.3);font-family:var(--utility);font-weight:300;font-size:.95rem;color:var(--ink);padding:8px 2px;outline:none;border-radius:0}
   .sf-field input:focus{border-color:var(--jade)}
   .snow-form .snow-card-btn{justify-self:start}
+  .snow-card .sf-note{grid-column:1/-1;font-size:.84rem;color:var(--stone)}
   .sf-sent{grid-column:1/-1;display:none;font-size:.92rem;color:var(--jade)}
   .sf-sent.on{display:block}
   @media (max-width:700px){.snow-card{grid-template-columns:1fr;padding:24px 22px}.snow-form{grid-template-columns:1fr}}
@@ -425,6 +442,7 @@
   .mp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
   #contact .mp .mp-flex,.snow-card .mp .mp-flex,form .mp .mp-flex{display:block;width:100%;margin-top:8px;border-top:1px solid rgba(35,36,31,.1);padding:11px 0 6px;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
   input[name=dates]{cursor:pointer}
+  .source{font-size:.74rem;color:var(--stone);margin-top:10px}
 </style>
 </head>
 <body>
@@ -473,7 +491,7 @@
     <p class="eyebrow">Winter in Korea</p>
     <h1>When Does It Snow in Korea?</h1>
     <p class="lede">Korea marks its first snow, cheotnun, the way other countries mark the first cherry blossom: friends message each other, couples make plans, and the city stops for a moment to look up. Here is when it usually arrives in each city, when it came last winter, when it arrived in 2026, and where to find snow first.</p>
-    <p class="updated"><time datetime="2026-11-23">Updated 23 November 2026</time></p>
+    <p class="updated"><time datetime="2026-11-30">Updated 30 November 2026</time></p>
     <div class="thread" aria-hidden="true"></div>
   </div>
 </header>
@@ -511,19 +529,20 @@
             <tr><th scope="row">Busan</th><td>23 Dec</td><td>7 Feb 2026</td><td>Around 27 Dec, if at all</td></tr>
           </tbody>
         </table>
-        <aside class="snow-card" id="snow-card" aria-label="Follow the first snow">
+        <aside class="snow-card plan-card" data-cta="snow_card" data-journey="Guide: First snow, planning card" aria-label="Follow the first snow">
           <div class="snow-card-txt">
             <h3>Follow the first snow</h3>
             <p>Share when you wish to travel, and we will find where the snow is falling.</p>
           </div>
-          <button type="button" class="snow-card-btn" id="snow-card-btn" aria-expanded="false" aria-controls="snow-form">Begin planning</button>
-          <form class="snow-form" id="snow-form" action="https://formspree.io/f/xnjeaaow" method="POST" novalidate hidden>
+          <button type="button" class="snow-card-btn pc-open" aria-expanded="false" aria-controls="sn-form">Begin planning</button>
+          <form class="snow-form" id="sn-form" action="https://formspree.io/f/xnjeaaow" method="POST" novalidate hidden>
             <input type="hidden" name="journey" value="Guide: First snow, planning card">
-            <div class="sf-field"><label for="sf-name">Name</label><input id="sf-name" name="name" type="text" autocomplete="name" required></div>
-            <div class="sf-field"><label for="sf-email">Email</label><input id="sf-email" name="email" type="email" autocomplete="email" required></div>
-            <div class="sf-field"><label for="sf-dates">When you wish to travel</label><input id="sf-dates" name="dates" type="text" placeholder="Choose a month" required></div>
+            <div class="sf-field"><label for="sn-name">Name</label><input id="sn-name" name="name" type="text" autocomplete="name" required></div>
+            <div class="sf-field"><label for="sn-email">Email</label><input id="sn-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="sf-field"><label for="sn-dates">When you wish to travel</label><input id="sn-dates" name="dates" type="text" placeholder="Choose a month" required></div>
+            <p class="sf-note">A member of our team will reply personally, usually within a day.</p>
             <button type="submit" class="snow-card-btn">Send your note</button>
-            <p class="sf-sent" id="sf-sent">Thank you. Your note is with us, and we will be in touch personally.</p>
+            <p class="sf-sent">Thank you. Your note is with us, and we will be in touch personally.</p>
           </form>
         </aside>
         <p class="grp-hint">Average dates: Korea Meteorological Administration, 1991 to 2020 normals. Seoul 2026: Korea Meteorological Administration observation, 8 November. Seoraksan 2026: Seoraksan National Park Office, 29 October. Gwangju 2026: Gwangju Regional Meteorological Administration observation, 19 November. Other 2026 dates are an unofficial estimate, not a forecast, and we replace each one as the city records its first snow.</p>
@@ -539,6 +558,17 @@
             <a class="snow-cta-link" href="../journeys/winter-retreat">See the Winter Retreat</a>
           </div>
         </aside>
+      </div>
+
+      <div class="grp" id="by-month">
+        <h2>See the snow month by month</h2>
+        <p class="body">Snow in Korea runs from late October in the high mountains to April, and falls most often in January. The table shows the average number of days with snow each month in Seoul and in the mountains of Gangwon, at Daegwallyeong near the PyeongChang ski resorts.</p>
+        <table class="climate">
+          <caption>Average days with snow each month</caption>
+          <thead><tr><th scope="col">Month</th><th scope="col">Seoul</th><th scope="col">Gangwon mountains</th><th scope="col">What to expect</th></tr></thead>
+          <tbody><tr><th scope="row">October</th><td>0</td><td>0.8</td><td>First flakes on the high peaks of Seoraksan</td></tr><tr><th scope="row">November</th><td>2.3</td><td>5.2</td><td>Seoul's first snow, around 20 November. Ski resorts open late in the month</td></tr><tr><th scope="row">December</th><td>6.4</td><td>10.9</td><td>Snow settles in the mountains. Light falls in Seoul</td></tr><tr><th scope="row">January</th><td>7.1</td><td>13.0</td><td>The coldest and snowiest month in Seoul</td></tr><tr><th scope="row">February</th><td>5.1</td><td>11.8</td><td>Deep, reliable snow in the mountains</td></tr><tr><th scope="row">March</th><td>2.8</td><td>12.0</td><td>Late snow in the mountains, early spring in the cities</td></tr><tr><th scope="row">April</th><td>0.2</td><td>3.3</td><td>A last flurry on the high ground</td></tr><tr><th scope="row">May to September</th><td>0</td><td>0</td><td>No snow</td></tr></tbody>
+        </table>
+        <p class="source">Source: Korea Meteorological Administration climate normals. Seoul 1991 to 2020, Daegwallyeong 1981 to 2010.</p>
       </div>
 
       <div class="grp" id="2026">
@@ -584,6 +614,8 @@
 
       <div class="grp" id="faq">
         <h2>Ask the common questions</h2>
+        <details class="entry"><summary><h3>Does it snow in Korea?</h3></summary><p>Yes. Snow falls across most of Korea from late November to March. The mountains of Gangwon see the most, with about 57 days of snow a year at Daegwallyeong near the PyeongChang ski resorts. Seoul sees about 24, and Busan and the south coast very few. On Jeju, Hallasan turns white most winters while the coast rarely holds snow.</p></details>
+        <details class="entry"><summary><h3>Does it snow in Seoul?</h3></summary><p>Yes, on about 24 days a year on average, most often from December to February, and January is the snowiest month. The first snow usually comes around 20 November. Falls are mostly light, a few centimetres that settle for a day or two, so for deep snow, head to the mountains of Gangwon. <a class="inline" href="#contact" data-cta="faq_snow">Let us find the snow for you &rarr;</a></p></details>
         <details class="entry"><summary><h3>When does Seoul usually get its first snow?</h3></summary><p>Around 20 November. That is the Korea Meteorological Administration's average first snow date for Seoul, based on its 1991 to 2020 climate normals. Last winter it came on 4 December 2025, two weeks late, and the winter before on 26 November 2024.</p></details>
         <details class="entry"><summary><h3>When was Seoul's first snow in 2026?</h3></summary><p>On 8 November 2026. The Korea Meteorological Administration recorded snow pellets at the Seoul weather station in Songwol-dong between 9:20 and 10:40 in the morning. That is 12 days earlier than the 20 November average, 26 days earlier than last winter's 4 December, and the sixth earliest first snow in Seoul since 1973. Nothing settled, so most people in the city did not see it.</p></details>
         <details class="entry"><summary><h3>Where can I see snow in Korea in November?</h3></summary><p>In the mountains. The high peaks of Seoraksan in Gangwon usually see their first snow in late October, the uplands of Hallasan on Jeju from mid November, and the Gangwon ski resorts open in late November on machine made and natural snow. <a class="inline" href="#contact" data-cta="faq_snow">Let us find the snow for you &rarr;</a></p></details>
@@ -932,32 +964,6 @@
 })();
 </script>
 <script>
-/* First snow planning card: opens a short form, sent through Formspree like the main form. */
-(function(){
-  var b=document.getElementById('snow-card-btn'), f=document.getElementById('snow-form');
-  if(!b||!f) return;
-  var t=function(n,p,o){ if(window.ieumTrack) window.ieumTrack(n,p||{},o); };
-  b.addEventListener('click',function(){
-    t('cta_click',{cta:'snow_card',link_text:'Begin planning'});
-    f.hidden=false; b.setAttribute('aria-expanded','true'); b.style.display='none';
-    t('form_view',{form_location:'snow_card'},true);
-    var n=document.getElementById('sf-name'); if(n) n.focus();
-  });
-  f.addEventListener('focusin',function(){ t('form_start',{form_location:'snow_card'},true); });
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    if(!f.reportValidity()) return;
-    var btn=f.querySelector('button[type=submit]'); btn.disabled=true;
-    fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)})
-      .then(function(r){ if(!r.ok) throw new Error('formspree '+r.status);
-        t('generate_lead',{form_location:'snow_card',journey:'Guide: First snow, planning card'});
-        f.querySelectorAll('.sf-field, button').forEach(function(el){ el.style.display='none'; });
-        document.getElementById('sf-sent').classList.add('on'); })
-      .catch(function(){ t('form_error',{form_location:'snow_card'}); HTMLFormElement.prototype.submit.call(f); });
-  });
-})();
-</script>
-<script>
 (function(){
   var M=['January','February','March','April','May','June','July','August','September','October','November','December'];
   document.querySelectorAll('input[name=dates]').forEach(function(inp){
@@ -984,6 +990,37 @@
       close();
     });
     document.addEventListener('click',function(e){if(e.target!==inp&&!p.contains(e.target))close();});
+  });
+})();
+</script>
+<script>
+/* Quiet planning cards: the tap opens the fields (no keyboard), typing is tracked separately. */
+(function(){
+  var t=function(n,p,o){ if(window.ieumTrack) window.ieumTrack(n,p||{},o); };
+  document.querySelectorAll('.plan-card').forEach(function(card){
+    var b=card.querySelector('.pc-open'), f=card.querySelector('form');
+    if(!b||!f) return;
+    var cta=card.getAttribute('data-cta'), journey=card.getAttribute('data-journey'), started=false;
+    b.addEventListener('click',function(){
+      t('cta_click',{cta:cta,link_text:'Begin planning'});
+      f.hidden=false; b.setAttribute('aria-expanded','true'); b.style.display='none';
+      t('form_view',{form_location:cta},true);
+    });
+    f.addEventListener('input',function(){
+      if(started) return; started=true;
+      t('form_start',{form_location:cta},true);
+    });
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(!f.reportValidity()) return;
+      var btn=f.querySelector('button[type=submit]'); btn.disabled=true;
+      fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)})
+        .then(function(r){ if(!r.ok) throw new Error('formspree '+r.status);
+          t('generate_lead',{form_location:cta,journey:journey});
+          f.querySelectorAll('.sf-field, .sf-note, button').forEach(function(el){ el.style.display='none'; });
+          f.querySelector('.sf-sent').classList.add('on'); })
+        .catch(function(){ t('form_error',{form_location:cta}); HTMLFormElement.prototype.submit.call(f); });
+    });
   });
 })();
 </script>

@@ -404,6 +404,22 @@
   .mp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
   #contact .mp .mp-flex,.snow-card .mp .mp-flex,form .mp .mp-flex{display:block;width:100%;margin-top:8px;border-top:1px solid rgba(35,36,31,.1);padding:11px 0 6px;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
   input[name=dates]{cursor:pointer}
+  .snow-card{margin:30px 0 10px;padding:28px 30px;background:var(--ivory);border:1px solid var(--hairline);display:grid;grid-template-columns:1fr auto;gap:18px 28px;align-items:center}
+  .snow-card h3{font-family:var(--display);font-weight:400;font-size:1.5rem;margin:0 0 8px;color:var(--ink)}
+  .snow-card p{margin:0;font-size:.92rem;color:#4A4A43;line-height:1.7}
+  .snow-card-btn{display:inline-block;padding:14px 28px;border:1px solid var(--jade);background:var(--jade);color:var(--ivory);font-family:var(--utility);font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background .4s,color .4s}
+  .snow-card-btn:hover,.snow-card-btn:focus-visible{background:transparent;color:var(--jade)}
+  .snow-form{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 22px;align-items:end;margin-top:6px}
+  .snow-form[hidden]{display:none}
+  .sf-field{display:grid;gap:6px}
+  .sf-field label{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--stone)}
+  .sf-field input{background:transparent;border:0;border-bottom:1px solid rgba(35,36,31,.3);font-family:var(--utility);font-weight:300;font-size:.95rem;color:var(--ink);padding:8px 2px;outline:none;border-radius:0}
+  .sf-field input:focus{border-color:var(--jade)}
+  .snow-form .snow-card-btn{justify-self:start}
+  .snow-card .sf-note{grid-column:1/-1;font-size:.84rem;color:var(--stone)}
+  .sf-sent{grid-column:1/-1;display:none;font-size:.92rem;color:var(--jade)}
+  .sf-sent.on{display:block}
+  @media (max-width:700px){.snow-card{grid-template-columns:1fr;padding:24px 22px}.snow-form{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -514,6 +530,23 @@
         <details class="entry"><summary><h3>Musinsa</h3></summary><p>Began online and now holds physical stores, and its beauty floors carry the newer independent labels before the chains pick them up. Where to look if you want something your friends will not already have.</p></details>
         <details class="entry"><summary><h3>Pharmacies</h3></summary><p>The one visitors never think of. Korean pharmacies carry dermatological lines that never reach the beauty chains, sold without a prescription, and a pharmacist will tell you plainly whether something suits your skin. We take clients here more often than to any beauty flagship.</p></details>
                       </div>
+
+      <aside class="snow-card plan-card" data-cta="shopping_card" data-journey="Guide: Luxury shopping, planning card" aria-label="Arrange a private shopping day">
+          <div class="snow-card-txt">
+            <h3>Arrange a private shopping day</h3>
+            <p>Share when you wish to travel, and we will arrange the boutiques, ateliers and a personal shopper around you.</p>
+          </div>
+          <button type="button" class="snow-card-btn pc-open" aria-expanded="false" aria-controls="sh-form">Begin planning</button>
+          <form class="snow-form" id="sh-form" action="https://formspree.io/f/xnjeaaow" method="POST" novalidate hidden>
+            <input type="hidden" name="journey" value="Guide: Luxury shopping, planning card">
+            <div class="sf-field"><label for="sh-name">Name</label><input id="sh-name" name="name" type="text" autocomplete="name" required></div>
+            <div class="sf-field"><label for="sh-email">Email</label><input id="sh-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="sf-field"><label for="sh-dates">When you wish to travel</label><input id="sh-dates" name="dates" type="text" placeholder="Choose a month" required></div>
+            <p class="sf-note">A member of our team will reply personally, usually within a day.</p>
+            <button type="submit" class="snow-card-btn">Send your note</button>
+            <p class="sf-sent">Thank you. Your note is with us, and we will be in touch personally.</p>
+          </form>
+        </aside>
 
       <div class="grp" id="wellness-shopping">
         <h2>Shop for wellness with a dedicated coach</h2>
@@ -961,6 +994,37 @@
       close();
     });
     document.addEventListener('click',function(e){if(e.target!==inp&&!p.contains(e.target))close();});
+  });
+})();
+</script>
+<script>
+/* Quiet planning cards: the tap opens the fields (no keyboard), typing is tracked separately. */
+(function(){
+  var t=function(n,p,o){ if(window.ieumTrack) window.ieumTrack(n,p||{},o); };
+  document.querySelectorAll('.plan-card').forEach(function(card){
+    var b=card.querySelector('.pc-open'), f=card.querySelector('form');
+    if(!b||!f) return;
+    var cta=card.getAttribute('data-cta'), journey=card.getAttribute('data-journey'), started=false;
+    b.addEventListener('click',function(){
+      t('cta_click',{cta:cta,link_text:'Begin planning'});
+      f.hidden=false; b.setAttribute('aria-expanded','true'); b.style.display='none';
+      t('form_view',{form_location:cta},true);
+    });
+    f.addEventListener('input',function(){
+      if(started) return; started=true;
+      t('form_start',{form_location:cta},true);
+    });
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(!f.reportValidity()) return;
+      var btn=f.querySelector('button[type=submit]'); btn.disabled=true;
+      fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)})
+        .then(function(r){ if(!r.ok) throw new Error('formspree '+r.status);
+          t('generate_lead',{form_location:cta,journey:journey});
+          f.querySelectorAll('.sf-field, .sf-note, button').forEach(function(el){ el.style.display='none'; });
+          f.querySelector('.sf-sent').classList.add('on'); })
+        .catch(function(){ t('form_error',{form_location:cta}); HTMLFormElement.prototype.submit.call(f); });
+    });
   });
 })();
 </script>
