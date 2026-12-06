@@ -217,6 +217,14 @@
   .meet p{font-size:.86rem;color:#4A4A43}
   @media (max-width:600px){.picks li{grid-template-columns:1fr}.meet{grid-template-columns:1fr}}
   .rintro{font-size:.88rem;color:#4A4A43;margin:-4px 0 6px}
+  .dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:6px 0 20px}
+  .dgrid figure{margin:0}
+  .dgrid img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#EDEAE2}
+  .dgrid figcaption{padding-top:10px}
+  .dgrid b{font-family:var(--display);font-weight:400;font-size:1.1rem}
+  .dgrid .ko{font-size:.74rem;color:var(--stone)}
+  .dgrid p{font-size:.82rem;color:#4A4A43;margin-top:4px;line-height:1.55}
+  @media (max-width:760px){.dgrid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -327,7 +335,9 @@
       </div>
       <span class="rlabel">Dinner &middot; Korean Fried Chicken, if you would like</span>
       <p class="rintro">Korean fried chicken is mostly enjoyed by delivery, so you can sit down for it, or have it brought to your room. Message Soo Hyun and we will order for you.</p>
-      <ul class="picks"><li><div><b>Kkanbu Chicken, Samseong Station</b> <span class="ko">깐부치킨 삼성역점</span><p>A sit down chicken house a short walk from the hotel, for crisp fried chicken at the table.</p></div><a href="https://map.naver.com/p/search/%EA%B9%90%EB%B6%80%EC%B9%98%ED%82%A8%20%EC%82%BC%EC%84%B1%EC%97%AD%EC%A0%90" target="_blank" rel="noopener">Open in Naver Map &rsaquo;</a></li><li><div><b>Kyochon, by delivery</b> <span class="ko">교촌치킨</span><p>Famous for its soy glazed wings, salty and sweet.</p></div></li><li><div><b>Mom's Touch, by delivery</b> <span class="ko">맘스터치</span><p>Known for its chicken burgers, with thigh or breast as you prefer.</p></div></li><li><div><b>Goobne, by delivery</b> <span class="ko">굽네치킨</span><p>Order the Gochu Basasak (고추바사삭): crispy, spicy and salty.</p></div></li><li><div><b>Tteokbokki, alongside</b> <span class="ko">떡볶이</span><p>Spicy rice cakes can be delivered with the chicken, if the family would like to try them.</p></div></li></ul>
+      <ul class="picks"><li><div><b>Kkanbu Chicken, Samseong Station</b> <span class="ko">깐부치킨 삼성역점</span><p>A sit down chicken house next to your hotel, for crisp fried chicken at the table.</p></div><a href="https://map.naver.com/p/search/%EA%B9%90%EB%B6%80%EC%B9%98%ED%82%A8%20%EC%82%BC%EC%84%B1%EC%97%AD%EC%A0%90" target="_blank" rel="noopener">Open in Naver Map &rsaquo;</a></li></ul>
+      <span class="rlabel">By delivery, to your room</span>
+      <div class="dgrid"><figure><img src="https://images.unsplash.com/photo-1734987942068-a1a459d65d3d?w=600&h=600&q=80&fm=jpg&fit=crop" alt="Glazed Korean chicken wings on a dark plate" loading="lazy"><figcaption><b>Kyochon</b> <span class="ko">교촌치킨</span><p>Famous for its soy glazed wings, salty and sweet.</p></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1692737349870-e3bfc704ebf9?w=600&h=600&q=80&fm=jpg&fit=crop" alt="A crispy chicken burger with lettuce" loading="lazy"><figcaption><b>Mom's Touch</b> <span class="ko">맘스터치</span><p>Known for its chicken burgers, with thigh or breast as you prefer.</p></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1586793783658-261cddf883ef?w=600&h=600&q=80&fm=jpg&fit=crop" alt="Crispy Korean fried chicken on a white plate" loading="lazy"><figcaption><b>Goobne</b> <span class="ko">굽네치킨</span><p>Order the Gochu Basasak (고추바사삭): crispy, spicy and salty.</p></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1635363638580-c2809d049eee?w=600&h=600&q=80&fm=jpg&fit=crop" alt="A bowl of tteokbokki, spicy rice cakes" loading="lazy"><figcaption><b>Tteokbokki</b> <span class="ko">떡볶이</span><p>Spicy rice cakes, delivered alongside the chicken if the family would like to try them.</p></figcaption></figure></div>
     </div>
       </details>
     </div>
@@ -505,12 +515,12 @@
         <p>A day for the children, entirely under one roof.</p>
       </summary>
         <div class="dayfold-body">
-      <div class="who"><div><b>Getting there</b><span>By taxi, about 15 minutes, or by subway: Line 2 from Samseong station, opposite the hotel, three stops to Jamsil, then underground into Lotte World</span></div><div><b>Opening</b><span>Lotte World opens at 10:00. Arriving at the gates helps the whole day</span></div><div><b>Tickets</b><span>Park tickets booked. We are securing the Magic Pass Premium for all four of you</span></div></div>
+      <div class="who"><div><b>Getting there</b><span>By taxi, about 15 minutes, or by subway: Line 2 from Samseong station, opposite the hotel, three stops to Jamsil, then underground into Lotte World</span></div><div><b>Opening</b><span>Lotte World opens at 10:00. Arriving at the gates helps the whole day</span></div><div><b>Tickets</b><span>Park tickets and ice rink tickets, including skate rental, booked. We are securing the Magic Pass Premium for all four of you</span></div></div>
       <div class="moment no-shot">
         <time>11:00</time>
         <div>
           <h3>Onto the Ice</h3>
-          <p>The ice rink sits three floors below the park, beneath the glass dome. Skates are hired at the rink.</p>
+          <p>The ice rink sits three floors below the park, beneath the glass dome. Your rink tickets include skate rental.</p>
         </div>
       </div>
       <span class="rlabel">Lunch &middot; Beside the Rink</span>
@@ -539,7 +549,7 @@
           </div>
         </article>
       </div>
-      <ul class="picks"><li><div><b>Lotte World Mall food court, floor B1</b> <span class="ko">롯데월드몰 푸드코트 B1</span><p>A wide choice of food and desserts under one roof. Some places use a virtual queue: put your phone number into the screen at the counter, and they will message you when it is your turn. Choose where you would like to eat on the day, and join the queue if needed.</p></div><a href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%EB%AA%B0%20%ED%91%B8%EB%93%9C%EC%BD%94%ED%8A%B8" target="_blank" rel="noopener">Open in Naver Map &rsaquo;</a></li></ul>
+      <ul class="picks"><li><div><b>Lotte World Mall food court, floor B1</b> <span class="ko">롯데월드몰 푸드코트 B1</span><p>A wide choice of food and desserts under one roof. Some places use a virtual queue: put your phone number into the screen at the counter, and they will message you when it is your turn. Choose where you would like to eat on the day, and join the queue if needed.</p></div></li></ul>
 
       <p class="note">The indoor sports arcade and the children's cafe your friends recommended are in Lotte World Mall, a few minutes from the park gates, if there is energy left before dinner.</p>
     </div>
