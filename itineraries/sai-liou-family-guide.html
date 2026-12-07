@@ -227,6 +227,22 @@
   @media (max-width:760px){.dgrid{grid-template-columns:repeat(2,1fr)}}
   .shoplink{display:inline-block;margin-top:4px;padding:12px 22px;border:1px solid var(--jade-deep);color:var(--jade-deep);text-decoration:none;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase}
   .shoplink:hover{background:var(--jade-deep);color:var(--ivory)}
+  .more{margin-top:2px}
+  .more summary{cursor:pointer;list-style:none;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--jade)}
+  .more summary::-webkit-details-marker{display:none}
+  .more[open] summary{margin-bottom:8px}
+  .plan2{width:100%;border-collapse:collapse;margin:6px 0 8px;font-size:.88rem}
+  .plan2 td{padding:9px 10px 9px 0;border-bottom:1px solid var(--hairline);vertical-align:top;color:#4A4A43}
+  .plan2 td:first-child{width:52px;color:var(--jade);font-size:.78rem;letter-spacing:.08em}
+  .plan2 td:nth-child(2){width:120px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--stone)}
+  .plan2 a,.tiles a{color:var(--jade-deep)}
+  .hint{font-size:.8rem;color:var(--stone);margin-bottom:10px}
+  .mapshot{width:100%;height:auto;display:block;margin-top:14px;border:1px solid var(--hairline)}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 24px}
+  .tiles a{display:block;padding:16px 14px;border:1px solid var(--hairline);background:var(--paper);text-decoration:none}
+  .tiles b{display:block;font-family:var(--display);font-weight:400;font-size:1.05rem;color:var(--ink)}
+  .tiles span{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--jade)}
+  @media (max-width:700px){.tiles{grid-template-columns:repeat(2,1fr)}.plan2 td:nth-child(2){width:90px}}
 </style>
 </head>
 <body>
@@ -325,14 +341,14 @@
         <time>17:10</time>
         <div>
           <h3>Arrivals Hall</h3>
-          <p>Once through immigration and baggage, look for your driver in the arrivals hall. He will be waiting before you land, so there is no need to message on landing unless something changes.</p>
+          <p>Your driver waits in the arrivals hall with your name.</p>
         </div>
       </div>
       <div class="moment no-shot">
         <time>Evening</time>
         <div>
           <h3>Settling In</h3>
-          <p>The evening is left open. Should you wish for a restaurant near the hotel, or something quiet sent up to the room, message Soo Hyun, your local concierge, on WhatsApp and it will be arranged.</p>
+          <p>Evening free. For dinner or room service, message Soo Hyun.</p>
         </div>
       </div>
       <span class="rlabel">Dinner &middot; Korean Fried Chicken, if you would like</span>
@@ -359,7 +375,7 @@
         <time>10:30</time>
         <div>
           <h3>Up to Namsan Tower</h3>
-          <p>Your driver brings you up the mountain road, close to the tower, at about half past ten, once the morning has warmed a little.</p>
+          <p>Your driver takes you up to the tower at 10:30.</p>
         </div>
       </div>
       <span class="rlabel">Lunch &middot; Bibimbap</span>
@@ -368,8 +384,8 @@
           <div class="ph" data-src="images/guide/mokmyeoksanbang.jpg">목멱산방</div>
           <div class="rb">
             <h4>Mokmyeoksanbang<small>목멱산방</small></h4>
-            <p>A Michelin Guide recommended bibimbap house at the foot of Namsan, in a quiet hanok style room.</p>
-            <dl><dt>Known for</dt><dd>Yukhoe bibimbap (seasoned raw beef), the Sanbang bibimbap, bulgogi bibimbap, and a cheese kimchi pancake for the table</dd><dt>Good to know</dt><dd>Ordering is at a kiosk by the door. Saturdays can bring a short queue, so we aim to arrive just before the lunch rush.</dd></dl>
+            <p>Michelin listed bibimbap at the foot of Namsan.</p>
+            <dl><dt>Known for</dt><dd>Yukhoe bibimbap (seasoned raw beef), the Sanbang bibimbap, bulgogi bibimbap, and a cheese kimchi pancake for the table</dd></dl><details class="more"><summary>+ more</summary><dl><dt>Good to know</dt><dd>Ordering is at a kiosk by the door. Saturdays can bring a short queue, so we aim to arrive just before the lunch rush.</dd></dl></details>
             <span class="tag walk">Walk in, no reservation</span>
             <a class="map" href="https://naver.me/GWe2fJun" target="_blank" rel="noopener">Open in Naver Map &rsaquo;</a>
           </div>
@@ -378,29 +394,39 @@
       <div class="moment no-shot">
         <time>Afternoon</time>
         <div>
-          <h3>Myeongdong, and Glasses for Sydney</h3>
-          <p>Sydney's glasses are made at <b>Davich Optical, Myeongdong</b> (다비치안경 명동점), part of Korea's largest eyewear chain, with a wide choice of frames. English is spoken and no reservation is needed. With her prescription, -2.00 in both eyes, the lenses are usually ready within about three hours, so you can collect them before you leave Myeongdong.</p>
-          <p><a href="https://map.naver.com/p/search/%EB%8B%A4%EB%B9%84%EC%B9%98%EC%95%88%EA%B2%BD%20%EB%AA%85%EB%8F%99%EC%A0%90" target="_blank" rel="noopener">Davich Optical in Naver Map &rsaquo;</a></p>
-          </div>
+          <h3>Myeongdong, at Your Own Pace</h3>
+          <table class="plan2">
+            <tr><td>1:00</td><td>All</td><td>Drop off Sydney's prescription at <a href="https://map.naver.com/p/search/%EB%8B%A4%EB%B9%84%EC%B9%98%EC%95%88%EA%B2%BD%20%EB%AA%85%EB%8F%99%EC%A0%90" target="_blank" rel="noopener">Davich Optical</a>. Ready in about 3 hours.</td></tr>
+            <tr><td>1:30</td><td>Sai and Sydney</td><td>Shopping. <a href="sai-liou-family-myeongdong">See the list &rsaquo;</a></td></tr>
+            <tr><td>1:30</td><td>Doug and Dylan</td><td>Arcade and gacha</td></tr>
+            <tr><td>4:00</td><td>All</td><td>Dessert, then Photoism</td></tr>
+            <tr><td>5:00</td><td>All</td><td>Collect the glasses, then dinner</td></tr>
+          </table>
+          <p class="hint">Times are a guide. Everything is within a few minutes' walk.</p>
+          <p><a class="shoplink" href="https://naver.me/5K6Kl3L7" target="_blank" rel="noopener">All places on one Naver map &rsaquo;</a></p>
+          <img class="mapshot" src="images/guide/myeongdong-map.jpg" alt="Map of Myeongdong with the saved places marked" onerror="this.remove()">
+        </div>
       </div>
-      <span class="rlabel">Afternoon &middot; Free Time in Myeongdong</span>
-      <p class="rintro">While the lenses are made, the afternoon is yours to wander. Your Myeongdong shopping list has every shop worth a visit, with the skincare to look for to follow.</p>
-      <p class="rintro"><a class="shoplink" href="sai-liou-family-myeongdong">Open your Myeongdong shopping list &rsaquo;</a></p>
-      <ul class="picks"><li><div><b>Hello Kitty Cafe, Myeongdong</b> <span class="ko">헬로키티 카페 명동</span><p>A sweet stop for the children.</p></div><a href="https://map.naver.com/p/search/%ED%97%AC%EB%A1%9C%ED%82%A4%ED%8B%B0%20%EC%B9%B4%ED%8E%98%20%EB%AA%85%EB%8F%99" target="_blank" rel="noopener">Open in Naver Map &rsaquo;</a></li><li><div><b>The Spot Fabulous</b> <span class="ko">더스팟패뷸러스</span><p>Known for its mochi cheesecake.</p></div><a href="https://map.naver.com/p/search/%EB%8D%94%EC%8A%A4%ED%8C%9F%ED%8C%A8%EB%B7%B8%EB%9F%AC%EC%8A%A4%20%EB%AA%85%EB%8F%99" target="_blank" rel="noopener">Open in Naver Map &rsaquo;</a></li><li><div><b>Game arcade, for Doug and Dylan</b> <span class="ko">게임 아케이드</span><p>Gacha machines and games, while Sai and Sydney shop.</p></div><a href="https://naver.me/xQir318f" target="_blank" rel="noopener">Open in Naver Map &rsaquo;</a></li><li><div><b>Photoism</b> <span class="ko">포토이즘</span><p>Instant photo booths, hugely popular in Korea. Choose a frame, pose together, and take the prints home.</p></div><a href="https://naver.me/xwwZjW4z" target="_blank" rel="noopener">Open in Naver Map &rsaquo;</a></li></ul>
+      <div class="tiles">
+        <a href="https://map.naver.com/p/search/%ED%97%AC%EB%A1%9C%ED%82%A4%ED%8B%B0%20%EC%B9%B4%ED%8E%98%20%EB%AA%85%EB%8F%99" target="_blank" rel="noopener"><b>Hello Kitty Cafe</b><span>Sweet treats</span></a>
+        <a href="https://map.naver.com/p/search/%EB%8D%94%EC%8A%A4%ED%8C%9F%ED%8C%A8%EB%B7%B8%EB%9F%AC%EC%8A%A4%20%EB%AA%85%EB%8F%99" target="_blank" rel="noopener"><b>The Spot Fabulous</b><span>Mochi cheesecake</span></a>
+        <a href="https://naver.me/xQir318f" target="_blank" rel="noopener"><b>Game arcade</b><span>Games and gacha</span></a>
+        <a href="https://naver.me/xwwZjW4z" target="_blank" rel="noopener"><b>Photoism</b><span>Instant photo booth</span></a>
+      </div>
       <span class="rlabel">Dinner &middot; Cheese Dakgalbi</span>
       <div class="opts one">
         <article class="rc">
           <div class="ph" data-src="images/guide/eunandjeong.jpg">은앤정명동닭갈비</div>
           <div class="rb">
             <h4>Eun and Jeong Myeongdong Dakgalbi<small>은앤정명동닭갈비</small></h4>
-            <p>Chicken stir fried at the table on a wide iron pan, with a ring of melted cheese drawn through it.</p>
-            <dl><dt>Known for</dt><dd>Cheese dakgalbi. Rice is fried in the pan at the end</dd><dt>Good to know</dt><dd>Many tables add ramyeon noodles to the pan. Ask for fried rice, bokkeumbap (볶음밥), for your son.</dd><dt>Or at the hotel</dt><dd>If you would rather dine at the hotel that evening, Soo Hyun can send you a few options.</dd></dl>
+            <p>Chicken and melted cheese, cooked at your table.</p>
+            <dl><dt>Known for</dt><dd>Cheese dakgalbi. Rice is fried in the pan at the end</dd></dl><details class="more"><summary>+ more</summary><dl><dt>Good to know</dt><dd>Many tables add ramyeon noodles to the pan. Ask for fried rice, bokkeumbap (볶음밥), for your son.</dd><dt>Or at the hotel</dt><dd>If you would rather dine at the hotel that evening, Soo Hyun can send you a few options.</dd></dl></details>
             <span class="tag">We reserve for you</span>
             <a class="map" href="https://naver.me/x7ndw1F5" target="_blank" rel="noopener">Open in Naver Map &rsaquo;</a>
           </div>
         </article>
       </div>
-      <div class="optional"><b>If you would like, after dinner:</b> the Seoul Lantern Festival (서울빛초롱축제) along the Cheonggyecheon stream, from 11 December to 31 January, lit each evening from 6pm to 11pm and free to walk. It runs from Cheonggye Plaza to Samil Bridge, about ten minutes by car from Myeongdong, and your driver can take you there and back to the hotel.</div>
+      <div class="optional"><b>Optional after dinner:</b> Seoul Lantern Festival on Cheonggyecheon, 6 to 11pm. Your driver can take you.</div>
       <div class="pair"><img src="images/guide/lantern-1.jpg" alt="Lanterns in traditional dress along the Cheonggyecheon stream at night"><img src="images/guide/lantern-2.jpg" alt="Lantern figures of Korean musicians at the Seoul Lantern Festival"></div>
       <p class="wide-cap">The Seoul Lantern Festival along Cheonggyecheon.</p>
       
@@ -423,7 +449,7 @@
         <time>10:00</time>
         <div>
           <h3>Into Hanbok, Indoors and Warm</h3>
-          <p>Straight to Studio KJD beside the palace, so the day begins indoors. Each of you is fitted for hanbok, the colours chosen together, with hair taking about 45 minutes in all. Wear a thin warm layer, it sits comfortably beneath the hanbok. Studio KJD has also introduced winter pieces, such as the baeja (배자), a warm hanbok vest, which you can rent separately at the studio.</p>
+          <p>Hanbok fitting and hair at Studio KJD, about 45 minutes. Wear a thin warm layer underneath. A warm hanbok vest (배자) can be rented at the studio.</p>
         </div>
         <img class="shot" src="images/guide/kjd.jpg" alt="Hanbok in soft colours hanging in the fitting room at Studio KJD">
       </div>
@@ -431,7 +457,7 @@
         <time>11:00</time>
         <div>
           <h3>The Guard Ceremony, in Hanbok</h3>
-          <p>The guard on duty ceremony at Gwanghwamun (광화문 파수의식) lasts only ten minutes, so you watch it already dressed for the scene, with little time standing in the cold, and it becomes part of your photographs. The larger twenty minute ceremony at ten is the one we leave aside.</p>
+          <p>A short ten minute ceremony at Gwanghwamun, watched in hanbok.</p>
         </div>
       </div>
       <div class="moment no-shot">
@@ -441,7 +467,7 @@
           <p>An hour inside the palace with your photographer. Entry is free in hanbok.</p>
         </div>
       </div>
-      <div class="optional"><b>If the family would like to warm up,</b> the <b>National Palace Museum</b> (국립고궁박물관) sits inside the palace grounds and costs nothing to enter. It holds the royal carriages, seals and robes, a natural next step after the palace itself, and it is entirely optional. There is also a Children's Museum in the grounds, though it is designed for ages 4 to 10, so we have left it aside for Sydney and Dylan.</div>
+      <div class="optional"><b>Optional:</b> the National Palace Museum, inside the palace and warm.</div>
       <span class="rlabel">Lunch &middot; Sotbap, choose one</span>
       <p class="optional" style="margin:0 0 18px">Your companion guide walks you to whichever you choose. Lunch together with your guide, or as a family on your own, whichever you prefer on the day.</p>
       <div class="opts">
@@ -449,8 +475,8 @@
           <div class="ph" data-src="images/guide/damsot.jpg">담솥 안국역점</div>
           <div class="rb">
             <h4>Damsot, Anguk<small>담솥 안국역점</small></h4>
-            <p>Rice cooked to order in its own iron pot, brought to the table still steaming, a few minutes from the palace.</p>
-            <dl><dt>Known for</dt><dd>Steak sotbap with cubes of seared beef, an egg yolk and butter, and eel sotbap</dd><dt>Good to know</dt><dd>Once the rice is served, hot water is poured into the pot to make a gentle rice tea, nurungji, to finish.</dd></dl>
+            <p>Rice cooked in its own iron pot, near the palace.</p>
+            <dl><dt>Known for</dt><dd>Steak sotbap with cubes of seared beef, an egg yolk and butter, and eel sotbap</dd></dl><details class="more"><summary>+ more</summary><dl><dt>Good to know</dt><dd>Once the rice is served, hot water is poured into the pot to make a gentle rice tea, nurungji, to finish.</dd></dl></details>
             <span class="tag walk">Walk in, no reservation</span>
             <a class="map" href="https://naver.me/G9r5qoF8" target="_blank" rel="noopener">Open in Naver Map &rsaquo;</a>
           </div>
@@ -459,22 +485,22 @@
           <div class="ph" data-src="images/guide/miok.jpg">미옥안국</div>
           <div class="rb">
             <h4>Korean Dining Mi-ok, Anguk<small>미옥안국</small></h4>
-            <p>A modern Korean table with a little more invention to it, seasonal and carefully plated, for a lunch that feels slightly more refined.</p>
+            <p>Modern Korean, a little more refined.</p>
             <dl><dt>Known for</dt><dd>Braised beef short rib with lotus root, sliced pork with aged kimchi, and grilled mackerel over herbed grain rice</dd></dl>
             <span class="tag walk">Walk in, no reservation</span>
             <a class="map" href="https://naver.me/xlbL8X6t" target="_blank" rel="noopener">Open in Naver Map &rsaquo;</a>
           </div>
         </article>
       </div>
-      <div class="optional"><b>The afternoon is yours to decide.</b> If the family is warm and still has energy, your guide walks you through Bukchon or Ikseondong, with tea and salt bread along the way. If everyone is cold or tired, your guide calls a taxi and you are back at the hotel within half an hour. Either is a good afternoon.</div>
+      <div class="optional"><b>Afternoon, your choice:</b> walk Bukchon or Ikseondong with your guide if you are warm, or take a taxi back to the hotel.</div>
       <span class="rlabel">If You Stay Out &middot; Tea and Salt Bread</span>
       <div class="opts">
         <article class="rc">
           <div class="ph" data-src="images/guide/teatherapy.jpg">티테라피</div>
           <div class="rb">
             <h4>Tea Therapy, Anguk<small>티테라피</small></h4>
-            <p>A traditional tea house where a few simple questions help you choose a blend of Korean herbal tea that suits you.</p>
-            <dl><dt>Known for</dt><dd>Herbal teas blended for you, served with dried citrus and persimmon, rice and sesame puffs, and honey glazed yakgwa</dd><dt>Please note</dt><dd>Some traditional sweets are made with pine nuts. Ask for a plate without nuts for your daughter.</dd></dl>
+            <p>Korean herbal tea, blended for you.</p>
+            <dl><dt>Known for</dt><dd>Herbal teas blended for you, served with dried citrus and persimmon, rice and sesame puffs, and honey glazed yakgwa</dd></dl><details class="more"><summary>+ more</summary><dl><dt>Please note</dt><dd>Some traditional sweets are made with pine nuts. Ask for a plate without nuts for your daughter.</dd></dl></details>
             <span class="tag walk">Walk in, no reservation</span>
             <a class="map" href="https://naver.me/xjgca3YD" target="_blank" rel="noopener">Open in Naver Map &rsaquo;</a>
           </div>
@@ -484,7 +510,7 @@
           <div class="rb">
             <h4>Artist Bakery, Anguk<small>아티스트베이커리 안국역점</small></h4>
             <p>The salt bread your friends recommended, right by exit 1 of Anguk station.</p>
-            <dl><dt>Known for</dt><dd>Lemon salt bread, their best seller, truffle butter salt bread, and potato cheese salt bread</dd><dt>Good to know</dt><dd>Join the queue on the machine at the entrance and it will call you in. The wait varies a great deal, so we can take it away to the tea house if it is long.</dd><dt>Please note</dt><dd>The basil pesto salt bread may contain pine nuts, so it is one to pass over for your daughter.</dd></dl>
+            <dl><dt>Known for</dt><dd>Lemon salt bread, their best seller, truffle butter salt bread, and potato cheese salt bread</dd></dl><details class="more"><summary>+ more</summary><dl><dt>Good to know</dt><dd>Join the queue on the machine at the entrance and it will call you in. The wait varies a great deal, so we can take it away to the tea house if it is long.</dd><dt>Please note</dt><dd>The basil pesto salt bread may contain pine nuts, so it is one to pass over for your daughter.</dd></dl></details>
             <span class="tag walk">Queue at the door, no reservation</span>
             <a class="map" href="https://naver.me/5UEc0uzr" target="_blank" rel="noopener">Open in Naver Map &rsaquo;</a>
           </div>
@@ -496,7 +522,7 @@
           <div class="ph" data-src="images/guide/goseolwoo.jpg">고설우 삼성점</div>
           <div class="rb">
             <h4>Goseolwoo, Samseong<small>고설우 삼성점</small></h4>
-            <p>A relaxed, à la carte table, so each of you orders exactly what you like, with plenty beyond beef for the children.</p>
+            <p>Relaxed à la carte hanwoo. Everyone orders their own.</p>
             <dl><dt>Known for</dt><dd>Hanwoo galbi on the bone, Seoul style bulgogi on a brass grill, and grilled yellow croaker</dd><dt>Price guide</dt><dd>Galbi and hanwoo cuts from about US$30 to US$40 a portion, iron pot rice from about US$20</dd></dl>
             <span class="tag">Booked for you</span>
             <a class="map" href="https://naver.me/5tfK9sNp" target="_blank" rel="noopener">Open in Naver Map &rsaquo;</a>
@@ -523,7 +549,7 @@
         <time>11:00</time>
         <div>
           <h3>Onto the Ice</h3>
-          <p>The ice rink sits three floors below the park, beneath the glass dome. Your rink tickets include skate rental.</p>
+          <p>Indoor rink under the glass dome. Skate rental included.</p>
         </div>
       </div>
       <span class="rlabel">Lunch &middot; Beside the Rink</span>
@@ -533,7 +559,7 @@
           <div class="rb">
             <h4>bhc pop, Lotte World Ice Garden<small>BHC 롯데월드 아이스가든점</small></h4>
             <p>Bite size Korean fried chicken served in a cup, easy to eat between skating and the rides.</p>
-            <dl><dt>Known for</dt><dd>Cup chicken in several glazes, crisp and juicy, the one children reach for</dd><dt>Please note</dt><dd>Some cups are finished with sliced almonds. Ask for one without nuts for your daughter, and show the phrase in the apps section if needed.</dd></dl>
+            <dl><dt>Known for</dt><dd>Cup chicken in several glazes, crisp and juicy, the one children reach for</dd></dl><details class="more"><summary>+ more</summary><dl><dt>Please note</dt><dd>Some cups are finished with sliced almonds. Ask for one without nuts for your daughter, and show the phrase in the apps section if needed.</dd></dl></details>
             <span class="tag walk">Walk in, no reservation</span>
             <a class="map" href="https://naver.me/5V8BAzWe" target="_blank" rel="noopener">Open in Naver Map &rsaquo;</a>
           </div>
@@ -552,7 +578,7 @@
           </div>
         </article>
       </div>
-      <ul class="picks"><li><div><b>Lotte World Mall food court, floor B1</b> <span class="ko">롯데월드몰 푸드코트 B1</span><p>A wide choice of food and desserts under one roof. Some places use a virtual queue: put your phone number into the screen at the counter, and they will message you when it is your turn. Choose where you would like to eat on the day, and join the queue if needed.</p></div></li></ul>
+      <ul class="picks"><li><div><b>Lotte World Mall food court, floor B1</b> <span class="ko">롯데월드몰 푸드코트 B1</span><p>Food and desserts in one place. Some use a virtual queue: enter your phone number at the counter and they text you.</p></div></li></ul>
 
       <p class="note">The indoor sports arcade and the children's cafe your friends recommended are in Lotte World Mall, a few minutes from the park gates, if there is energy left before dinner.</p>
     </div>
@@ -575,10 +601,10 @@
         <div>
           <h3>The National Museum of Korea</h3>
           <p>About two hours with Sona, your English speaking guide, at a pace set by the children.</p>
-          <div class="meet"><img src="images/guide/museum-great-hall.jpg" alt="The Great Hall information desk at the National Museum of Korea" loading="lazy"><p><b>Where to meet Sona:</b> the Great Hall (Information), East Wing, 1st floor, at the entrance to the Permanent Exhibition Hall. The Great Hall is the museum's lobby, a calm meeting point between the galleries.</p></div>
+          <div class="meet"><img src="images/guide/museum-great-hall.jpg" alt="The Great Hall information desk at the National Museum of Korea" loading="lazy"><p><b>Meet Sona:</b> Great Hall (Information), East Wing 1F.</p></div>
           <div class="bio">
             <h4>Your Museum Guide, Sona</h4>
-            <p>Sona is a museum educator who has spent more than a decade bringing Korean history and culture to life for young people, in English and Korean.</p>
+            <p>A museum educator for young people, in English and Korean.</p>
             <ul>
               <li>Korean History Proficiency Test, Level 1, the highest grade</li>
               <li>Certified instructor in history and experiential learning</li>
@@ -594,34 +620,34 @@
         <time>Lunch</time>
         <div>
           <h3>Gwangjang Market</h3>
-          <p>Sit wherever looks good. Bindaetteok, the mung bean pancake fried in front of you. Mayak gimbap, small rolls with a mustard dip, easy for children. Mandu and tteokbokki close by, and yukhoe for the adults.</p>
+          <p>Try bindaetteok (mung bean pancake), mayak gimbap and mandu.</p>
         </div>
       </div>
       <div class="moment no-shot">
         <time>After Lunch</time>
         <div>
           <h3>Squishy Street</h3>
-          <p>The toy and stationery street at Dongdaemun (동대문 문구완구거리), a few minutes from Gwangjang, lined with squishies, figures and little treasures. In winter many shops close by four or five, so plan to arrive by three.</p>
+          <p>Toys, squishies and stationery, near Gwangjang. Arrive by 3pm, shops close early in winter.</p>
         </div>
       </div>
       <div class="moment no-shot">
         <time>Afternoon</time>
         <div>
           <h3>Consultation and Treatment, for Sai and Doug</h3>
-          <p>A consultation is booked for you both with a doctor who specialises in hyperpigmentation. The clinic is within a fifteen minute walk of the hotel, and the children can stay in the room while you are there.</p>
+          <p>Booked for you both with a hyperpigmentation specialist, within a 15 minute walk. The children stay in the room.</p>
         </div>
       </div>
       <div class="moment no-shot">
         <time>Evening</time>
         <div>
           <h3>COEX, the Starfield Library, and Dinner</h3>
-          <p>This winter the Starfield Library holds a Christmas tree shaped as a Korean ink painting of mountains, with cranes and lanterns overhead. A quarter of an hour there before dinner is plenty, and the children will want the photograph.</p>
+          <p>See the Korean ink painting Christmas tree, then dinner.</p>
         </div>
       </div>
       <img class="wide" src="images/guide/coex-tree.jpg" alt="The Korean style Christmas tree inside the Starfield Library at COEX">
       <p class="wide-cap">The Starfield Library at COEX, this winter.</p>
       <span class="rlabel">Dinner &middot; Choose one</span>
-      <ul class="picks"><li><div><b>Jeju black pork barbecue</b> <span class="ko">흑돈가</span><p>Thick cut Jeju black pork belly, grilled at the table. About twenty minutes on foot from the hotel.</p></div><a href="https://map.naver.com/p/search/%ED%9D%91%EB%8F%88%EA%B0%80%20%EC%82%BC%EC%84%B1" target="_blank" rel="noopener">Open in Naver Map &rsaquo;</a></li><li><div><b>H Kitchen, Hyundai Department Store COEX, floor B1</b> <span class="ko">현대백화점 무역센터점 H키친</span><p>The department store food hall, connected to COEX, with Korean dishes, snacks and desserts.</p></div><a href="https://map.naver.com/p/search/%ED%98%84%EB%8C%80%EB%B0%B1%ED%99%94%EC%A0%90%20%EB%AC%B4%EC%97%AD%EC%84%BC%ED%84%B0%EC%A0%90%20H%ED%82%A4%EC%B9%9C" target="_blank" rel="noopener">Open in Naver Map &rsaquo;</a></li></ul>
+      <ul class="picks"><li><div><b>Jeju black pork barbecue</b> <span class="ko">흑돈가</span><p>Thick Jeju black pork belly. 20 minutes on foot from the hotel.</p></div><a href="https://map.naver.com/p/search/%ED%9D%91%EB%8F%88%EA%B0%80%20%EC%82%BC%EC%84%B1" target="_blank" rel="noopener">Open in Naver Map &rsaquo;</a></li><li><div><b>H Kitchen, Hyundai Department Store COEX, floor B1</b> <span class="ko">현대백화점 무역센터점 H키친</span><p>Food hall with Korean dishes, snacks and desserts.</p></div><a href="https://map.naver.com/p/search/%ED%98%84%EB%8C%80%EB%B0%B1%ED%99%94%EC%A0%90%20%EB%AC%B4%EC%97%AD%EC%84%BC%ED%84%B0%EC%A0%90%20H%ED%82%A4%EC%B9%9C" target="_blank" rel="noopener">Open in Naver Map &rsaquo;</a></li></ul>
 
     </div>
       </details>
