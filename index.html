@@ -464,6 +464,9 @@
 
   .insp-head p.eyebrow{margin:0 0 18px;max-width:none;font-size:.68rem;color:var(--jade)}
   .section-head .section-sub{margin:20px auto 0;color:#4A4A43;font-size:.95rem;max-width:46ch}
+  .journal-guides{text-align:center;margin:34px auto 0;font-size:.82rem;color:#5A5A52;line-height:2}
+  .journal-guides a{color:var(--jade);border-bottom:1px solid rgba(63,107,92,.35);text-decoration:none}
+  #themes .shop-tile{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -773,6 +776,15 @@
         </div>
       </div>
     </div>
+
+    <div class="theme reveal shop-tile">
+      <div class="theme-label">
+        <p class="eyebrow">Shopping</p>
+        <h3>A private shopping day</h3>
+        <p class="theme-sub">Seoul's ateliers, department stores and Korean designers, with a personal shopper, appointments held and tax refunds handled.</p>
+        <p class="insp-guide"><a href="guides/luxury-shopping-in-seoul" data-cta="home_shopping_tile">Arrange a private shopping day &rsaquo;</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -784,6 +796,7 @@
       <a class="handle" href="https://www.instagram.com/ieumconcierge/" target="_blank" rel="noopener">@ieumconcierge</a>
     </div>
     <div class="ig-grid reveal" id="ig-grid"></div>
+    <p class="journal-guides reveal">From our guides: <a href="guides/cherry-blossom-korea-2027">Cherry blossom 2027</a> &middot; <a href="guides/korea-in-december">Korea in December</a> &middot; <a href="guides/christmas-in-seoul">Christmas in Seoul</a> &middot; <a href="guides/">All guides</a></p>
   </div>
 </section>
 
@@ -797,9 +810,9 @@
     <form id="enquiry" class="reveal" action="https://formspree.io/f/xnjeaaow" method="POST" novalidate>
       <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
       <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-      <div class="field"><label for="f-dates">When you wish to travel</label><input id="f-dates" name="dates" type="text" placeholder="Choose a month" required></div>
+      <div class="field"><label for="f-dates">When you wish to travel</label><input id="f-dates" name="dates" type="text" placeholder="Choose a month, or type your dates" required></div>
       <div class="field full"><label for="f-msg">Your note (optional)</label><textarea id="f-msg" name="message" placeholder="The journey you have in mind, who is travelling, anything that matters to you"></textarea></div>
-      <div class="field"><label for="f-journey">What draws you (optional)</label><select id="f-journey" name="interest"><option selected>Open to ideas</option><option>Wellness and rest</option><option>Food and heritage</option><option>Culture and craft</option><option>Beauty</option><option>A family journey</option><option>A celebration</option><option>A group or company</option></select></div>
+      <div class="field"><label for="f-journey">What draws you (optional)</label><select id="f-journey" name="interest"><option selected>Open to ideas</option><option>Wellness and rest</option><option>Food and heritage</option><option>Culture and craft</option><option>Beauty</option><option>Shopping</option><option>A family journey</option><option>A celebration</option><option>A group or company</option></select></div>
       <div class="field"><label for="f-budget">Budget per person (optional)</label><select id="f-budget" name="budget"><option value="">Prefer not to say</option><option>Under USD 2,500</option><option>USD 2,500 to 5,000</option><option>USD 5,000 to 10,000</option><option>Over USD 10,000</option></select></div>
       <button type="submit">Send your note</button>
       <p class="form-note">Simply a conversation, at your pace.</p>
@@ -1337,7 +1350,7 @@
 (function(){
   var M=['January','February','March','April','May','June','July','August','September','October','November','December'];
   document.querySelectorAll('input[name=dates]').forEach(function(inp){
-    inp.setAttribute('inputmode','none');inp.setAttribute('autocomplete','off');inp.setAttribute('aria-haspopup','dialog');
+    inp.setAttribute('autocomplete','off');inp.setAttribute('aria-haspopup','dialog');
     var wrap=inp.parentNode;wrap.style.position='relative';
     var now=new Date(),y0=now.getFullYear(),m0=now.getMonth(),y=y0;
     var p=document.createElement('div');p.className='mp';p.hidden=true;p.setAttribute('role','dialog');p.setAttribute('aria-label','Choose a month');
@@ -1350,7 +1363,7 @@
     function open(){if(!p.hidden)return;var m=/(\d{4})$/.exec(inp.value);y=m?Math.max(y0,+m[1]):y0;draw();p.hidden=false;}
     function close(){p.hidden=true;p.innerHTML='';}
     inp.addEventListener('focus',open);inp.addEventListener('click',open);
-    inp.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Tab')close();});
+    inp.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Tab'||e.key.length===1||e.key==='Backspace')close();});
     p.addEventListener('mousedown',function(e){e.preventDefault();});
     p.addEventListener('click',function(e){
       var b=e.target.closest('button');if(!b||b.disabled)return;

@@ -25,6 +25,38 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How far ahead should we plan a corporate retreat in Korea?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a group of twenty or more, six to nine months is comfortable, and up to a year for April's cherry blossom or the autumn foliage, when the leading hotels fill first. A smaller senior retreat of eight to fifteen people can come together in about three months. Once dates and numbers are set, we hold room blocks and venues straight away."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What group sizes can you host?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We work with companies bringing anywhere from a dozen to several hundred people, and with brands hosting client evenings for eight to eighty guests. Smaller leadership retreats often use a private estate or a hanok property; larger groups combine a city hotel with a conference venue and coaches."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which regions suit an incentive trip, such as Jeju or Gangwon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Jeju, about an hour by air from Seoul, suits resort style incentives: coastal hotels, volcanic landscapes, golf and the haenyeo divers. Gangwon, around two hours from Seoul by road or high speed rail, brings the Pyeongchang mountains, hot springs, temple stays and ski slopes in winter. Busan pairs the coast with a large convention centre, and Gyeongju adds Silla heritage. Many programmes open with two or three days in Seoul before moving to one of these."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "Service",
   "name": "Corporate Events",
   "serviceType": "Corporate travel and corporate event management in Korea, covering wellness led retreats, incentive travel, off sites, and client facing brand events",
@@ -288,6 +320,14 @@
   .mp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
   #contact .mp .mp-flex,.snow-card .mp .mp-flex,form .mp .mp-flex{display:block;width:100%;margin-top:8px;border-top:1px solid rgba(35,36,31,.1);padding:11px 0 6px;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
   input[name=dates]{cursor:pointer}
+  .qa-list{max-width:820px;margin:0 auto;border-top:1px solid var(--hairline)}
+  .qa{border-bottom:1px solid var(--hairline);padding:0}
+  .qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0}
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary::after{content:'+';font-family:var(--display);font-size:1.6rem;color:var(--jade);flex-shrink:0}
+  .qa[open] summary::after{content:'\2212'}
+  .qa h3{font-family:var(--display);font-weight:300;font-size:clamp(1.2rem,2vw,1.45rem);line-height:1.35;margin:0}
+  .qa p{padding:0 0 26px;color:#4A4A43;line-height:1.8;max-width:720px}
 </style>
 </head>
 <body>
@@ -482,6 +522,20 @@
   </div>
 </section>
 
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Questions</p>
+      <h2>Ask the common questions</h2>
+    </div>
+    <div class="qa-list reveal">
+      <details class="qa"><summary><h3>How far ahead should we plan a corporate retreat in Korea?</h3></summary><p>For a group of twenty or more, six to nine months is comfortable, and up to a year for April's cherry blossom or the autumn foliage, when the leading hotels fill first. A smaller senior retreat of eight to fifteen people can come together in about three months. Once dates and numbers are set, we hold room blocks and venues straight away.</p></details>
+      <details class="qa"><summary><h3>What group sizes can you host?</h3></summary><p>We work with companies bringing anywhere from a dozen to several hundred people, and with brands hosting client evenings for eight to eighty guests. Smaller leadership retreats often use a private estate or a hanok property; larger groups combine a city hotel with a conference venue and coaches.</p></details>
+      <details class="qa"><summary><h3>Which regions suit an incentive trip, such as Jeju or Gangwon?</h3></summary><p>Jeju, about an hour by air from Seoul, suits resort style incentives: coastal hotels, volcanic landscapes, golf and the haenyeo divers. Gangwon, around two hours from Seoul by road or high speed rail, brings the Pyeongchang mountains, hot springs, temple stays and ski slopes in winter. Busan pairs the coast with a large convention centre, and Gyeongju adds Silla heritage. Many programmes open with two or three days in Seoul before moving to one of these.</p></details>
+    </div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap contact-grid">
     <div class="contact-info">
@@ -494,7 +548,7 @@
       <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
       <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
-      <div class="field"><label for="f-dates">Event dates</label><input id="f-dates" name="dates" type="text" placeholder="Choose a month"></div>
+      <div class="field"><label for="f-dates">Event dates</label><input id="f-dates" name="dates" type="text" placeholder="Choose a month, or type your dates"></div>
       <div class="field"><label for="f-budget">Budget (optional)</label><select id="f-budget" name="budget"><option value="">Prefer not to say</option><option>Under USD 25,000</option><option>USD 25,000 to 75,000</option><option>USD 75,000 to 150,000</option><option>Over USD 150,000</option></select></div>
       <div class="field"><label for="f-party">Group size</label><input id="f-party" name="party" type="text" placeholder="e.g. 20"></div>
       <div class="field"><label for="f-event">Type of event</label><input id="f-event" name="event" type="text" placeholder="e.g. client dinner, retreat"></div>
@@ -824,7 +878,7 @@
 (function(){
   var M=['January','February','March','April','May','June','July','August','September','October','November','December'];
   document.querySelectorAll('input[name=dates]').forEach(function(inp){
-    inp.setAttribute('inputmode','none');inp.setAttribute('autocomplete','off');inp.setAttribute('aria-haspopup','dialog');
+    inp.setAttribute('autocomplete','off');inp.setAttribute('aria-haspopup','dialog');
     var wrap=inp.parentNode;wrap.style.position='relative';
     var now=new Date(),y0=now.getFullYear(),m0=now.getMonth(),y=y0;
     var p=document.createElement('div');p.className='mp';p.hidden=true;p.setAttribute('role','dialog');p.setAttribute('aria-label','Choose a month');
@@ -837,7 +891,7 @@
     function open(){if(!p.hidden)return;var m=/(\d{4})$/.exec(inp.value);y=m?Math.max(y0,+m[1]):y0;draw();p.hidden=false;}
     function close(){p.hidden=true;p.innerHTML='';}
     inp.addEventListener('focus',open);inp.addEventListener('click',open);
-    inp.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Tab')close();});
+    inp.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Tab'||e.key.length===1||e.key==='Backspace')close();});
     p.addEventListener('mousedown',function(e){e.preventDefault();});
     p.addEventListener('click',function(e){
       var b=e.target.closest('button');if(!b||b.disabled)return;
