@@ -248,6 +248,17 @@
   .tiles b{display:block;font-family:var(--display);font-weight:400;font-size:1.05rem;color:var(--ink)}
   .tiles span{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--jade)}
   @media (max-width:700px){.tiles{grid-template-columns:repeat(2,1fr)}.plan2 td:nth-child(2){width:90px}}
+  .tk-row{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 0;border-bottom:1px solid var(--hairline)}
+  .tk-row:last-child{border-bottom:0}
+  .tk-row h3{font-family:var(--display);font-weight:400;font-size:1.3rem;margin:4px 0}
+  .tk-row p{font-size:.88rem;color:#4A4A43}
+  .tk-col{flex-direction:column;align-items:stretch}
+  .tk-btn{flex-shrink:0;margin:0!important;min-width:260px}
+  .qr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .qr{margin:0;background:#fff;border:1px solid var(--hairline);padding:10px;text-align:center}
+  .qr img{width:100%;height:auto;display:block;image-rendering:pixelated}
+  .qr figcaption{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--jade);margin-top:6px}
+  @media (max-width:700px){.tk-row{flex-direction:column;align-items:stretch}.qr-grid{grid-template-columns:1fr 1fr}.tk-btn{min-width:0}}
 </style>
 </head>
 <body>
@@ -278,6 +289,7 @@
       </div>
       <nav class="daynav" aria-label="Jump to a section">
         <a href="#tips"><span class="dn-date">Tips</span><span class="dn-label">Before you go</span></a>
+        <a href="#tickets" class="to-tickets"><span class="dn-date">Tickets</span><span class="dn-label">Tap to show</span></a>
         <a href="#d18"><span class="dn-date">18 Dec</span><span class="dn-label">Arrival</span></a>
         <a href="#d19"><span class="dn-date">19 Dec</span><span class="dn-label">Day One</span></a>
         <a href="#d20"><span class="dn-date">20 Dec</span><span class="dn-label">Day Two</span></a>
@@ -295,6 +307,16 @@
         <h2>Tips for the Journey</h2>
         <p>Tap each to open.</p>
       </div>
+      <details class="fold" id="tickets">
+        <summary><span class="eyebrow">Your Tickets</span><span class="ft">Everything to Show at the Gate</span></summary>
+        <div class="fold-body">
+          <div class="tk">
+            <div class="tk-row"><div><span class="eyebrow">19 Dec &middot; Namsan</span><h3>N Seoul Tower and Cable Car</h3><p>Open the link at the cable car station and show the code.</p></div><a class="maplink tk-btn" href="https://code.lscompany-coupon.com/general/barcode/order/T0RBOE43MjJIN1VZSzk0Sw==" target="_blank" rel="noopener">Open your Namsan tickets &rsaquo;</a></div>
+            <div class="tk-row tk-col"><div><span class="eyebrow">21 Dec &middot; Lotte World</span><h3>Park Entry, Full Day</h3><p>One code per person. Turn your screen brightness up and show each code at the gate.</p></div><div class="qr-grid"><figure class="qr"><img src="images/guide/lw-ticket-1.png" alt="Lotte World day ticket 1 of 4" width="292" height="292"><figcaption>Ticket 1 of 4</figcaption></figure><figure class="qr"><img src="images/guide/lw-ticket-2.png" alt="Lotte World day ticket 2 of 4" width="292" height="292"><figcaption>Ticket 2 of 4</figcaption></figure><figure class="qr"><img src="images/guide/lw-ticket-3.png" alt="Lotte World day ticket 3 of 4" width="292" height="292"><figcaption>Ticket 3 of 4</figcaption></figure><figure class="qr"><img src="images/guide/lw-ticket-4.png" alt="Lotte World day ticket 4 of 4" width="292" height="292"><figcaption>Ticket 4 of 4</figcaption></figure></div></div>
+            <div class="tk-row"><div><span class="eyebrow">21 Dec &middot; Lotte World</span><h3>Ice Rink Entry and Skate Rental</h3><p>Your link arrives on WhatsApp from Soo Hyun the day before.</p></div></div>
+          </div>
+        </div>
+      </details>
       <details class="fold">
         <summary><span class="eyebrow">Before You Fly</span><span class="ft">Three Apps to Download</span></summary>
         <div class="fold-body">
@@ -380,7 +402,7 @@
         <p>Your driver is with you for the whole day.</p>
       </summary>
         <div class="dayfold-body">
-      <div class="who"><div><b>Your driver</b><span>Park Hyatt main entrance. Time confirmed the evening before</span></div><div><b>Through the day</b><span>On call throughout Myeongdong, so a warm car is never far</span></div><div><b>Tickets</b><span>Namsan Tower tickets for four, held for you</span></div></div>
+      <div class="who"><div><b>Your driver</b><span>Park Hyatt main entrance. Time confirmed the evening before</span></div><div><b>Through the day</b><span>On call throughout Myeongdong, so a warm car is never far</span></div><div><b>Tickets</b><span>Namsan Tower and cable car tickets for four. <a href="#tickets" class="to-tickets">Your tickets &rsaquo;</a></span></div></div>
       <div class="moment no-shot">
         <time>10:30</time>
         <div>
@@ -546,7 +568,7 @@
         <p>A day for the children, entirely under one roof.</p>
       </summary>
         <div class="dayfold-body">
-      <div class="who"><div><b>Getting there</b><span>By taxi, about 15 minutes, or by subway: Line 2 from Samseong station, opposite the hotel, three stops to Jamsil, then underground into Lotte World</span></div><div><b>Opening</b><span>Lotte World opens at 10:00. Arriving at the gates helps the whole day</span></div><div><b>Tickets</b><span>Park tickets and ice rink tickets, including skate rental, booked. We are securing the Magic Pass Premium for all four of you</span></div></div>
+      <div class="who"><div><b>Getting there</b><span>By taxi, about 15 minutes, or by subway: Line 2 from Samseong station, opposite the hotel, three stops to Jamsil, then underground into Lotte World</span></div><div><b>Opening</b><span>Lotte World opens at 10:00. Arriving at the gates helps the whole day</span></div><div><b>Tickets</b><span>Park tickets and ice rink tickets, including skate rental, booked. <a href="#tickets" class="to-tickets">Your tickets &rsaquo;</a> We are securing the Magic Pass Premium for all four of you</span></div></div>
       <div class="moment no-shot">
         <time>11:00</time>
         <div>
@@ -727,6 +749,10 @@
   function openFold(id){var el=document.getElementById(id);if(!el)return;var d=el.querySelector('details');if(d)d.open=true;}
   document.querySelectorAll('.daynav a').forEach(function(a){a.addEventListener('click',function(){openFold(a.getAttribute('href').slice(1));});});
   if(location.hash)openFold(location.hash.slice(1));
+</script>
+<script>
+document.querySelectorAll('a.to-tickets').forEach(function(a){a.addEventListener('click',function(){var d=document.getElementById('tickets');if(d)d.open=true;});});
+if(location.hash==='#tickets'){var d=document.getElementById('tickets');if(d)d.open=true;}
 </script>
 </body>
 </html>
