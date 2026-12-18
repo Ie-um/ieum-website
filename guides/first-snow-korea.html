@@ -810,8 +810,12 @@
      the tools the visitor has consented to are loaded, so nothing fires without consent. */
   var FB_STANDARD = { generate_lead: 'Lead', book_consultation: 'Schedule' };
   var once = {};
+  var trackBusy = false;
   window.ieumTrack = function (name, params, onlyOnce) {
+    if (trackBusy) return;
     if (onlyOnce) { if (once[name]) return; once[name] = 1; }
+    trackBusy = true;
+    try {
     params = params || {};
     params.page_path = location.pathname;
     try { if (window.gtag) window.gtag('event', name, params); } catch (e) {}
@@ -824,6 +828,7 @@
         else window.fbq('trackCustom', name, params);
       }
     } catch (e) {}
+    } finally { trackBusy = false; }
   };
 
   function wireFunnel() {
@@ -989,8 +994,9 @@
       var b=e.target.closest('button');if(!b||b.disabled)return;
       if(b.getAttribute('data-d')){y+=+b.getAttribute('data-d');draw();return;}
       inp.value=b.getAttribute('data-v');
-      inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));
       close();
+      if(inp.__mpBusy) return; inp.__mpBusy=true;
+      try{inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));}finally{inp.__mpBusy=false;}
     });
     document.addEventListener('click',function(e){if(e.target!==inp&&!p.contains(e.target))close();});
   });
@@ -1005,17 +1011,21 @@
     if(!b||!f) return;
     var cta=card.getAttribute('data-cta'), journey=card.getAttribute('data-journey'), started=false;
     var opened=false;
-    b.addEventListener('click',function(e){
+    var onOpen=function(e){
       e.preventDefault(); e.stopPropagation();
+      b.removeEventListener('click',onOpen);
       if(opened||!f.hidden) return; opened=true;
       t('cta_click',{cta:cta,link_text:'Begin planning'});
       f.hidden=false; b.setAttribute('aria-expanded','true'); b.style.display='none';
       t('form_view',{form_location:cta},true);
-    });
-    f.addEventListener('input',function(){
+    };
+    b.addEventListener('click',onOpen);
+    var onInput=function(){
       if(started) return; started=true;
+      f.removeEventListener('input',onInput);
       t('form_start',{form_location:cta},true);
-    });
+    };
+    f.addEventListener('input',onInput);
     f.addEventListener('submit',function(e){
       e.preventDefault();
       if(!f.reportValidity()) return;

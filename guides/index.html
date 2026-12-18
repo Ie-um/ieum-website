@@ -374,6 +374,12 @@
         <p>First snow dates for Seoul, Busan, Jeju and every major city, last winter's actual dates, Seoul's first snow of 2026 on 8 November, and where to see snow next.</p>
         <span class="more">Read &rsaquo;</span>
       </a>
+      <a class="card" href="temple-stay-korea">
+        <span class="eyebrow">Wellness in Korea</span>
+        <h2>Plan a Temple Stay in Korea</h2>
+        <p>What a night at a Buddhist temple holds, the temples we choose most, costs, customs and what to pack, and how to arrange a stay privately.</p>
+        <span class="more">Read &rsaquo;</span>
+      </a>
       <a class="card" href="cherry-blossom-korea-2027">
         <span class="eyebrow">Spring in Korea</span>
         <h2>Time Your 2027 Cherry Blossom Trip</h2>
@@ -596,8 +602,12 @@
      the tools the visitor has consented to are loaded, so nothing fires without consent. */
   var FB_STANDARD = { generate_lead: 'Lead', book_consultation: 'Schedule' };
   var once = {};
+  var trackBusy = false;
   window.ieumTrack = function (name, params, onlyOnce) {
+    if (trackBusy) return;
     if (onlyOnce) { if (once[name]) return; once[name] = 1; }
+    trackBusy = true;
+    try {
     params = params || {};
     params.page_path = location.pathname;
     try { if (window.gtag) window.gtag('event', name, params); } catch (e) {}
@@ -610,6 +620,7 @@
         else window.fbq('trackCustom', name, params);
       }
     } catch (e) {}
+    } finally { trackBusy = false; }
   };
 
   function wireFunnel() {
@@ -775,8 +786,9 @@
       var b=e.target.closest('button');if(!b||b.disabled)return;
       if(b.getAttribute('data-d')){y+=+b.getAttribute('data-d');draw();return;}
       inp.value=b.getAttribute('data-v');
-      inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));
       close();
+      if(inp.__mpBusy) return; inp.__mpBusy=true;
+      try{inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));}finally{inp.__mpBusy=false;}
     });
     document.addEventListener('click',function(e){if(e.target!==inp&&!p.contains(e.target))close();});
   });
