@@ -336,6 +336,13 @@
   #contact .trust-cue{border-top-color:rgba(246,244,239,.22)}
   #contact .trust-cue blockquote{color:#F6F4EF}
   #contact .trust-cue .tc-stars,#contact .trust-cue figcaption a{color:#A9C3B7}
+  .ce-split{display:grid;grid-template-columns:minmax(0,720px) 400px;gap:64px;justify-content:center;align-items:start}
+  .ce-split .prose{margin:0}
+  .ce-photo{margin:6px 0 0;position:sticky;top:110px}
+  .ce-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+  .ce-photo figcaption{font-size:.72rem;letter-spacing:.06em;color:#6A6A62;margin-top:10px}
+  @media (max-width:1100px){.ce-split{grid-template-columns:1fr;gap:40px}.ce-photo{position:static;max-width:520px;margin:0 auto}.ce-photo img{aspect-ratio:4/3}}
+  footer .photo-credit{margin-top:14px;font-size:.55rem;letter-spacing:.04em;text-transform:none;color:#5F7A6E}
 </style>
 </head>
 <body>
@@ -394,12 +401,15 @@
       <p class="eyebrow">The Idea</p>
       <h2>Why companies bring their teams to Korea</h2>
     </div>
+    <div class="ce-split">
     <div class="prose reveal">
       <p>Korea has become one of the more compelling destinations for corporate travel, and not only because of the flight connections. It offers a rare combination for a company: world class conference infrastructure in Seoul, genuinely distinctive cultural experiences within a short drive, and a hospitality standard that consistently surprises visiting teams. The same is true for brands. A house wanting to gather its Korean clients has access here to hanok courtyards, private museum rooms and chefs who do not otherwise cater, and almost none of it is bookable from abroad.</p>
       <p>What Korea does not offer, if you are organizing from abroad, is easy access. The best venues are often booked through relationships rather than websites. Contracts, invoicing, and supplier communication happen in Korean. Group rates at leading hotels are negotiated, not published. A great deal of what makes an event work here is invisible from the outside.</p>
       <p>That is where we come in. IEUM works as a corporate event management agency inside Korea, planning and running the event on the ground so your team is not managing timezones, translation, and vendor chasing from another continent.</p>
       <p><strong>We work with companies bringing anywhere from a dozen to several hundred people</strong>, and with brands hosting rooms of eight to eighty, across Seoul, Busan, Jeju, and the regions between.</p>
       <p>For MICE groups, meaning meetings, incentives, conferences and exhibitions, we work alongside the conference venue and add what a venue cannot: group hotel rates negotiated in Korean, ground transport, dinners and cultural evenings, and a programme for partners and spouses. For incentive trips and corporate retreats, we design the whole journey, from the first welcome to the last transfer.</p>
+    </div>
+      <figure class="ce-photo reveal"><img src="images/w/seoul-skyline-1400.webp" srcset="images/w/seoul-skyline-800.webp 800w, images/w/seoul-skyline-1400.webp 1400w" sizes="(max-width:900px) 100vw, 420px" alt="Lotte World Tower and the Seoul skyline reflected in the Han river beneath a railway bridge" width="1400" height="1867" loading="lazy"><figcaption>Seoul from the Han river</figcaption></figure>
     </div>
   </div>
 </section>
@@ -585,6 +595,7 @@
   <div class="biz-info">
     <span>IEUM Concierge LLC, New York</span>
   </div>
+  <p class="photo-credit">사진 출처 &copy;한국관광공사</p>
 </footer>
 
 <script>
