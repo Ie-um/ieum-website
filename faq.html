@@ -682,8 +682,12 @@
      the tools the visitor has consented to are loaded, so nothing fires without consent. */
   var FB_STANDARD = { generate_lead: 'Lead', book_consultation: 'Schedule' };
   var once = {};
+  var trackBusy = false;
   window.ieumTrack = function (name, params, onlyOnce) {
+    if (trackBusy) return;
     if (onlyOnce) { if (once[name]) return; once[name] = 1; }
+    trackBusy = true;
+    try {
     params = params || {};
     params.page_path = location.pathname;
     try { if (window.gtag) window.gtag('event', name, params); } catch (e) {}
@@ -696,6 +700,7 @@
         else window.fbq('trackCustom', name, params);
       }
     } catch (e) {}
+    } finally { trackBusy = false; }
   };
 
   function wireFunnel() {
