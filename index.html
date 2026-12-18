@@ -169,6 +169,12 @@
   header h1{margin:0}
   .h1-kicker{display:block;font-family:var(--utility);font-weight:400;font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--paper);opacity:.72;margin-bottom:22px;line-height:1.8}
   .h1-display{display:block;font-family:var(--display);font-weight:300;font-size:clamp(3rem,7vw,5.4rem);letter-spacing:.06em;line-height:1.1}
+  header p.h1-display{margin:0}
+  .hero-line{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.6;margin:22px auto 0;max-width:30em;opacity:.9}
+  .svc.has-img{padding:0 0 44px}
+  .svc-img{display:block;aspect-ratio:4/5;background:#2F423B center/cover no-repeat;margin-bottom:32px;transition:filter .6s}
+  .svc.has-img:hover .svc-img{filter:brightness(.92)}
+  .svc.has-img .num,.svc.has-img h3,.svc.has-img p{padding:0 32px}
   .hero-sub{font-family:var(--utility);font-size:.86rem;letter-spacing:.4em;text-transform:uppercase;margin-top:28px;line-height:2;opacity:.85}
   .hero-note{position:absolute;bottom:36px;left:0;right:0;text-align:center;z-index:2;font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;opacity:.6;color:var(--paper)}
   .hero-cta{display:inline-block;margin-top:40px;padding:18px 48px;border:1px solid var(--paper);color:var(--paper);font-size:.82rem;letter-spacing:.36em;text-transform:uppercase;transition:background .4s,color .4s}
@@ -236,8 +242,7 @@
   .exp p{font-size:.82rem;color:#5A5A52;max-width:48ch}
 
   /* ---------- instagram ---------- */
-  #instagram{display:none;padding:96px 0;border-top:1px solid var(--hairline)}
-  #instagram.ready{display:block}
+  #instagram{display:block;padding:96px 0;border-top:1px solid var(--hairline)}
   #instagram .head{text-align:center;margin-bottom:46px}
   #instagram .head h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-top:10px}
   #instagram .head a.handle{display:inline-block;margin-top:14px;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--jade);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .4s}
@@ -246,6 +251,7 @@
   .ig-item{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:var(--ivory)}
   .ig-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s ease,filter .6s}
   .ig-item:hover img{transform:scale(1.04);filter:brightness(.82)}
+  .ig-item.guide figcaption{opacity:1;font-family:var(--display);font-size:1.05rem;letter-spacing:.02em}
   .ig-item figcaption{position:absolute;inset:auto 0 0 0;padding:18px 20px;font-size:.78rem;line-height:1.6;color:var(--paper);background:linear-gradient(to top,rgba(35,36,31,.72),rgba(35,36,31,0));opacity:0;transition:opacity .5s}
   .ig-item:hover figcaption{opacity:1}
 
@@ -282,6 +288,7 @@
   footer .photo-credit{margin-top:10px;font-size:.54rem;letter-spacing:.04em;text-transform:none;color:#5F7A6E;opacity:.75}
 
   @media (max-width:900px){.ig-grid{grid-template-columns:1fr}
+    .ig-item.guide{aspect-ratio:3/2}
 
     nav{padding:16px 4vw}
     .logo-mark{height:34px;width:88px}
@@ -307,6 +314,10 @@
     .why-copy{order:2}
     .svc-grid{flex-direction:column}
     .svc{flex-grow:0;flex-shrink:0;flex-basis:auto;max-height:none}
+    .svc-img{aspect-ratio:3/2;margin-bottom:26px}
+    .svc.has-img{padding-bottom:40px}
+    .svc.has-img .num,.svc.has-img h3,.svc.has-img p{padding:0 24px}
+    .hero-line{font-size:1rem;padding:0 4px}
     .exp-grid{grid-template-columns:1fr;gap:14px}
     .exp h4{font-size:1rem}
     .exp p{font-size:.74rem}
@@ -524,7 +535,9 @@
   </div>
   <div class="hero-inner">
     <div class="hero-kr" aria-hidden="true"><img src="https://ie-um.com/images/logo/ieum-mark-cream.svg" alt=""></div>
-    <h1><span class="h1-kicker">Luxury travel concierge for Korea</span><span class="h1-display">Korea, connected.</span></h1>
+    <h1 class="h1-kicker">Luxury travel concierge for Korea</h1>
+    <p class="h1-display">Korea, connected.</p>
+    <p class="hero-line">Private wellness, culture and beauty journeys, arranged end to end.</p>
     <a href="#contact" class="hero-cta">Plan your journey</a>
   </div>
   <p class="hero-note">Scroll</p>
@@ -537,19 +550,22 @@
       <h2>Three ways to experience Korea</h2>
     </div>
     <div class="svc-grid reveal" id="svc-grid">
-      <div class="svc svc-private">
+      <div class="svc svc-private has-img">
+        <a class="svc-img" href="private-journeys" aria-hidden="true" tabindex="-1" data-bg="images/w/hot-spring"></a>
         <p class="num">i.</p>
         <h3>Private Journeys</h3>
         <p>A fully bespoke itinerary, yours alone: wellness, culture, and beauty woven into one seamless journey, handled end to end so all you do is arrive.</p>
         <a class="svc-toggle" href="private-journeys"><span class="label">Explore</span><span class="chev" aria-hidden="true">&rsaquo;</span></a>
       </div>
-      <div class="svc svc-corporate">
+      <div class="svc svc-corporate has-img">
+        <a class="svc-img" href="corporate-events" aria-hidden="true" tabindex="-1" data-bg="images/w/raum-hall"></a>
         <p class="num">ii.</p>
         <h3>Corporate Events</h3>
         <p>Your team or brand's next milestone, staged against an elevated, distinctly Korean setting: retreats, incentive trips, and off-sites planned down to the last detail.</p>
         <a class="svc-toggle" href="corporate-events"><span class="label">Explore</span><span class="chev" aria-hidden="true">&rsaquo;</span></a>
       </div>
-      <div class="svc">
+      <div class="svc has-img">
+        <a class="svc-img" href="consulting" aria-hidden="true" tabindex="-1" data-bg="images/w/tc-tray"></a>
         <p class="num">iii.</p>
         <h3>Consulting</h3>
         <p>Your brand, introduced to luxury consumers across Europe and America: homegrown Korean craftsmanship, positioned for the world's most discerning audience.</p>
@@ -803,7 +819,7 @@
       <h2>From our journal</h2>
       <a class="handle" href="https://www.instagram.com/ieumconcierge/" target="_blank" rel="noopener">@ieumconcierge</a>
     </div>
-    <div class="ig-grid reveal" id="ig-grid"></div>
+    <div class="ig-grid reveal" id="ig-grid"><figure class="ig-item guide"><a href="guides/korea-in-december"><img src="images/w/winter-hanok-1000.webp" alt="Snow over the hanok roofs of Seoul" loading="lazy" width="1000" height="1000"><figcaption>Korea in December 2026</figcaption></a></figure><figure class="ig-item guide"><a href="guides/temple-stay-korea"><img src="images/w/wellness-temple-winter-1000.webp" alt="A snow covered stone guardian at a Korean temple" loading="lazy" width="1000" height="1000"><figcaption>Plan a temple stay</figcaption></a></figure><figure class="ig-item guide"><a href="guides/cherry-blossom-korea-2027"><img src="images/w/cb-petals-1000.webp" alt="Cherry blossom petals in spring" loading="lazy" width="1000" height="1000"><figcaption>Cherry blossom 2027</figcaption></a></figure></div>
     <p class="journal-guides reveal">From our guides: <a href="guides/cherry-blossom-korea-2027">Cherry blossom 2027</a> &middot; <a href="guides/korea-in-december">Korea in December</a> &middot; <a href="guides/christmas-in-seoul">Christmas in Seoul</a> &middot; <a href="guides/">All guides</a></p>
   </div>
 </section>
@@ -996,7 +1012,7 @@
   });
 </script>
 <script>
-/* Latest Instagram posts. The section stays hidden unless three load cleanly. */
+/* Latest Instagram posts replace the guide tiles when they load cleanly. */
 (function () {
   var grid = document.getElementById('ig-grid');
   var section = document.getElementById('instagram');
@@ -1011,7 +1027,7 @@
   fetch('/api/instagram', { headers: { accept: 'application/json' } })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (data) {
-      if (!data || !data.posts || !data.posts.length) return;
+      if (!data || !data.posts || data.posts.length < 3) return;
       var html = data.posts.map(function (p) {
         return '<figure class="ig-item"><a href="' + esc(p.permalink) + '" target="_blank" rel="noopener">' +
                '<img src="' + esc(p.image) + '" alt="' + esc(p.caption || 'IEUM Concierge on Instagram') + '" loading="lazy">' +
@@ -1021,7 +1037,7 @@
       grid.innerHTML = html;
       section.classList.add('ready');
     })
-    .catch(function () { /* stays hidden */ });
+    .catch(function () { /* guide tiles stay */ });
 })();
 </script>
 <script>
