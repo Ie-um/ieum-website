@@ -191,6 +191,11 @@
 
   /* about */
   #about{background:var(--ivory)}
+  .about-why{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--hairline)}
+  .about-why li{padding:14px 0;border-bottom:1px solid var(--hairline);font-size:.92rem;line-height:1.7;color:#4A4A43}
+  .about-why strong{font-family:var(--display);font-weight:400;font-size:1.1rem;color:var(--ink);margin-right:6px}
+  .about-why-link{margin-top:16px}
+  .about-why-link a{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--jade);border-bottom:1px solid rgba(64,104,91,.35);padding-bottom:3px}
   #why{background:var(--paper)}
   .why-list{max-width:920px;margin:0 auto;border-top:1px solid var(--hairline)}
   .why-row{display:grid;grid-template-columns:110px 1fr 108px;gap:36px;align-items:center;padding:52px 0;border-bottom:1px solid var(--hairline);transition:padding .4s}
@@ -662,45 +667,6 @@
 </section>
 
 
-<section id="why">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">Difference</p>
-      <h2>Why guests choose IEUM</h2>
-      <p class="fold-sum">Access few others can open, the whole of Korea beyond Seoul, and every journey made entirely around you.</p>
-    </div>
-    <div class="why-list">
-      <div class="why-row reveal">
-        <span class="why-num">01</span>
-        <div class="why-copy">
-          <h3>Access</h3>
-          <div class="why-more fold" id="why-1"><p>The tables Koreans themselves queue for and book months in advance, the chef's counters from Culinary Class Wars, the ateliers of the makeup artists trusted by Korea's biggest stars: access secured through relationships built over years, not chance.</p></div>
-        </div>
-        <div class="why-photo ph" role="img" aria-label="Dancheong-painted Korean temple roof at night" style="background-size:cover;background-position:center" data-bgu="https://images.unsplash.com/photo-1762237344809-9a31098c71dd?auto=format&amp;fit=crop&amp;w=400&amp;q=80"></div>
-        <button type="button" class="fold-btn why-btn" aria-expanded="false" aria-controls="why-1" data-more="Read more" data-less="Close"><span class="label">Read more</span><span class="sign" aria-hidden="true"></span></button>
-      </div>
-      <div class="why-row reveal">
-        <span class="why-num">02</span>
-        <div class="why-copy">
-          <h3>Beyond the Obvious</h3>
-          <div class="why-more fold" id="why-2"><p>Not only Seoul. We design and run journeys across the whole of Korea: Jeju, Busan, Gyeongju, Gangwon and the smaller places between them, with the same care in every one. And we open the side of Korea most visitors miss, its own way of restoring: a night at a mountain temple, a hanbang consultation, a traditional sound bath, a jjimjilbang done properly. Curated for what is worth your time, not what is easiest to book.</p></div>
-        </div>
-        <div class="why-photo ph" role="img" aria-label="Steam rising from an outdoor hot spring in the Korean mountains" style="background-size:cover;background-position:center" data-bgu="images/w/hot-spring-1000.webp"></div>
-        <button type="button" class="fold-btn why-btn" aria-expanded="false" aria-controls="why-2" data-more="Read more" data-less="Close"><span class="label">Read more</span><span class="sign" aria-hidden="true"></span></button>
-      </div>
-      <div class="why-row reveal">
-        <span class="why-num">03</span>
-        <div class="why-copy">
-          <h3>Made Entirely Around You</h3>
-          <div class="why-more fold" id="why-3"><p>Every itinerary is built around your life, never a template. Traveling with children, or with a dog who comes everywhere you do. Dietary restrictions we confirm with each kitchen before you sit down. Accessibility needs handled quietly in advance. And throughout, the standard you expect: a private car and driver, doors opened where reservations are not usually taken, and the discretion to move through a country unnoticed.</p></div>
-        </div>
-        <div class="why-photo ph" role="img" aria-label="Colorful lotus lanterns at a Korean temple stay" style="background-size:cover;background-position:center" data-bgu="https://images.unsplash.com/photo-1681796282108-01344325b081?auto=format&amp;fit=crop&amp;w=400&amp;q=80"></div>
-        <button type="button" class="fold-btn why-btn" aria-expanded="false" aria-controls="why-3" data-more="Read more" data-less="Close"><span class="label">Read more</span><span class="sign" aria-hidden="true"></span></button>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="about">
   <div class="wrap about-grid">
     <div class="ph warm reveal" role="img" aria-label="Sangchonjae hanok stay" style="background-size:cover;background-position:center" data-bg="https://ie-um.com/images/w/about-sangchonjae"></div>
@@ -708,6 +674,12 @@
       <p class="eyebrow">About</p>
       <h2>The connection between you and the real Korea</h2>
       <p>IEUM Concierge is a luxury travel concierge for Korea, based between Seoul and New York. We plan, book, and run private wellness, cultural, and culinary journeys end to end, across Seoul, Jeju, Busan, Gangwon, and Gyeongju, for guests from Europe, the United States, and Latin America, with 24 hour concierge support throughout.</p>
+      <ul class="about-why">
+        <li><strong>Access.</strong> Tables, chef&rsquo;s counters and ateliers secured through relationships built over years.</li>
+        <li><strong>All of Korea.</strong> Jeju, Busan, Gyeongju and Gangwon, and the restorative side of Korea most visitors miss.</li>
+        <li><strong>Made around you.</strong> Children, pets, diets and accessibility handled quietly in advance.</li>
+      </ul>
+      <p class="about-why-link"><a href="private-journeys#why">Why guests choose IEUM &rsaquo;</a></p>
       <div class="fold" id="fold-about">
         <p>Ieum, 이음, means connection. To Korea's people, culture, and nature, and to the life you return to. Wellness sits at the centre of every journey we design, woven through Korea's culture, beauty, and cuisine, whatever shape the trip takes: a family holiday, a milestone celebration, or time alone.</p>
         <p>The result is a true vacation, the kind you do not need another vacation to recover from. No researching. No mapping out routes. No comparing options or chasing reservations. Every day is planned around you and handled for you, from the driver waiting at arrivals to the table held weeks in advance. You come home rested, refreshed, and rejuvenated.</p>
