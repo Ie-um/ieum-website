@@ -287,8 +287,10 @@
   footer .guides-link a:hover{color:#A9C3B7;border-color:rgba(169,195,183,.55)}
   footer .photo-credit{margin-top:10px;font-size:.54rem;letter-spacing:.04em;text-transform:none;color:#5F7A6E;opacity:.75}
 
-  @media (max-width:900px){.ig-grid{grid-template-columns:1fr}
-    .ig-item.guide{aspect-ratio:3/2}
+  @media (max-width:900px){.ig-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;background:none;scrollbar-width:none}
+    .ig-grid::-webkit-scrollbar{display:none}
+    .ig-item{scroll-snap-align:start}
+    .ig-item.guide{aspect-ratio:4/5}
 
     nav{padding:16px 4vw}
     .logo-mark{height:34px;width:88px}
@@ -312,8 +314,9 @@
     .why-num{font-size:2.6rem;opacity:.3;order:1}
     .why-photo{order:0;width:64px;height:64px;margin:0 auto 6px}
     .why-copy{order:2}
-    .svc-grid{flex-direction:column}
-    .svc{flex-grow:0;flex-shrink:0;flex-basis:auto;max-height:none}
+    .svc-grid{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;background:none;padding-bottom:6px;scrollbar-width:none}
+    .svc-grid::-webkit-scrollbar{display:none}
+    .svc{flex:0 0 84%;max-height:none;scroll-snap-align:start}
     .svc-img{aspect-ratio:3/2;margin-bottom:26px}
     .svc.has-img{padding-bottom:40px}
     .svc.has-img .num,.svc.has-img h3,.svc.has-img p{padding:0 24px}
