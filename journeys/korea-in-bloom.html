@@ -302,6 +302,15 @@
   .fcal td{padding:13px 14px;border-bottom:1px solid var(--hairline);color:#4A4A43;vertical-align:top;line-height:1.6}
   .fcal td:first-child{font-family:var(--display);font-size:1.02rem;color:var(--ink)}
   .tnote{font-size:.84rem;color:#6A6A62}
+  .epair-sec{padding:10px 0 30px}
+  .epair-sec .wrap{max-width:1200px}
+  .epair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .epair figure{margin:0}
+  .epair .pimg{aspect-ratio:3/2;background-size:cover;background-position:center;background-color:var(--ivory)}
+  .epair figcaption{font-size:.72rem;letter-spacing:.06em;color:#6A6A62;margin-top:10px}
+  .epair.one{grid-template-columns:1fr}
+  .epair.one .pimg{aspect-ratio:21/9}
+  @media (max-width:900px){.epair.one .pimg{aspect-ratio:3/2}.epair{grid-template-columns:1fr;gap:22px}}
 </style>
 <script type="application/ld+json">
 {
@@ -533,18 +542,23 @@
   </div>
 </section>
 
-<section class="esplit gsec xmas" id="canola">
+<section class="epair-sec"><div class="wrap"><div class="epair"><figure><div class="pimg" role="img" aria-label="Pink and white plum blossom over the tiled roofs of Changdeokgung Palace" data-bg="../images/w/bloom-palace-plum"></div><figcaption>Plum blossom at Changdeokgung Palace, Seoul</figcaption></figure><figure><div class="pimg" role="img" aria-label="White spring blossom against the painted eaves of Changgyeonggung Palace" data-bg="../images/w/bloom-palace-blossom"></div><figcaption>Early blossom at Changgyeonggung Palace, Seoul</figcaption></figure></div></div></section>
+
+<section class="esplit flip" id="canola">
   <div class="wrap">
-    <div class="gtext">
+    <div class="esplit-grid">
+      <div class="esplit-txt">
         <p class="eyebrow">Mid March to mid April</p>
         <h2>Walk the yellow fields of Jeju</h2>
         <p>Yuchae kkot, the canola flower, turns Jeju yellow each spring, often while the cherry trees above it are in bloom. Against the black volcanic stone and the sea, it is the picture most Koreans hold of a Jeju spring.</p>
         <dl>
           <div><dt>Noksan-ro and Gasi-ri</dt><dd>A road in the east of the island where cherry blossom arches over long verges of canola, home to Jeju&rsquo;s canola flower festival.</dd></div>
           <div><dt>Seongsan Ilchulbong and Seopjikoji</dt><dd>Fields of canola below the volcanic crater and along the cliffs of the east coast, best in the early morning.</dd></div>
-          <div><dt>Sanbangsan</dt><dd>Canola beneath the great dome of rock on the southwest coast, with the sea and Hyeongjeseom islands beyond.</dd></div>
+          <div><dt>Udo and Sanbangsan</dt><dd>Canola along the black volcanic shore of Udo, a small island off the east coast, and beneath the great dome of Sanbangsan in the southwest.</dd></div>
           <div><dt>Taste the season</dt><dd>The first gosari, bracken gathered on the Jeju fields in spring, and okdom, the island&rsquo;s prized tilefish, grilled simply.</dd></div>
         </dl>
+      </div>
+      <div class="eshot" role="img" aria-label="Yellow canola flowers on the black volcanic shore of Udo island, Jeju" style="background-position:center" data-bg="../images/w/bloom-canola-udo"></div>
     </div>
   </div>
 </section>
@@ -566,6 +580,8 @@
   </div>
 </section>
 
+<section class="epair-sec"><div class="wrap"><div class="epair"><figure><div class="pimg" role="img" aria-label="Pink azalea flowers on dark spring branches" data-bg="../images/w/bloom-azalea"></div><figcaption>Jindallae, the Korean azalea</figcaption></figure><figure><div class="pimg" role="img" aria-label="Spring blossom and azaleas beside a painted pavilion at Changdeokgung Palace" data-bg="../images/w/bloom-changdeok"></div><figcaption>Azaleas in the palace gardens of Seoul</figcaption></figure></div></div></section>
+
 <section class="esplit flip" id="cherry">
   <div class="wrap">
     <div class="esplit-grid">
@@ -582,6 +598,8 @@
     </div>
   </div>
 </section>
+
+<section class="epair-sec"><div class="wrap"><div class="epair"><figure><div class="pimg" role="img" aria-label="A stone bridge beneath arching cherry blossom" data-bg="../images/w/bloom-bridge"></div><figcaption>Cherry blossom over a village stream</figcaption></figure><figure><div class="pimg" role="img" aria-label="White cherry blossom and pine over hanok roofs in Seoul" data-bg="../images/w/bloom-hanok-cherry"></div><figcaption>Cherry blossom above hanok roofs, Seoul</figcaption></figure></div></div></section>
 
 <section class="esplit gsec xmas" id="double-cherry">
   <div class="wrap">
@@ -631,6 +649,8 @@
   </div>
 </section>
 
+<section class="epair-sec"><div class="wrap"><div class="epair one"><figure><div class="pimg" role="img" aria-label="A traveller walking through a traditional gate between banks of blue hydrangeas" data-bg="../images/w/bloom-hydrangea-gate"></div><figcaption>Hydrangeas around a traditional gate in early summer</figcaption></figure></div></div></section>
+
 <section class="esplit" id="lotus">
   <div class="wrap">
     <div class="esplit-grid">
@@ -646,6 +666,8 @@
     </div>
   </div>
 </section>
+
+<section class="epair-sec"><div class="wrap"><div class="epair"><figure><div class="pimg" role="img" aria-label="A lotus pond and pavilion framed by open hanok doors at Deokjin Park" data-bg="../images/w/bloom-lotus-deokjin"></div><figcaption>Lotus at Deokjin Park, Jeonju</figcaption></figure><figure><div class="pimg" role="img" aria-label="Lotus buds before a lit pavilion on a summer night" data-bg="../images/w/bloom-lotus-night"></div><figcaption>Lotus ponds stay open into the summer evening</figcaption></figure></div></div></section>
 
 <section class="esplit gsec" id="calendar">
   <div class="wrap">
