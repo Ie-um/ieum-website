@@ -401,6 +401,18 @@
   .insp-guide a{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--jade);border-bottom:1px solid rgba(63,107,92,.35);padding-bottom:3px}
   .insp-guide a:hover{border-color:var(--jade)}
   .insp-nav{display:flex;gap:10px;margin-top:38px}
+  .season{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:56px;max-width:1440px;margin:64px auto 0;padding:0 6vw;align-items:center}
+  .season-head{border-top:1px solid var(--hairline);padding-top:26px}
+  .season-head .eyebrow{margin:0 0 10px;font-size:.68rem;color:var(--jade)}
+  .season-head p:last-child{margin:0;color:#4A4A43;font-size:.9rem}
+  .season-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid var(--hairline);padding-top:26px}
+  .sg{display:flex;gap:18px;align-items:center;text-decoration:none;color:inherit}
+  .sg img{width:92px;height:92px;object-fit:cover;flex:none;transition:opacity .5s}
+  .sg:hover img{opacity:.85}
+  .sg h3{font-family:var(--display);font-weight:400;font-size:1.12rem;margin:0 0 5px;color:var(--ink);transition:color .35s}
+  .sg:hover h3{color:var(--jade)}
+  .sg p{font-size:.78rem;color:#4A4A43;margin:0;line-height:1.55}
+  @media (max-width:900px){.season{grid-template-columns:1fr;gap:0;margin-top:48px}.season-head{padding-bottom:0}.season-list{grid-template-columns:1fr;gap:18px;border-top:0;padding-top:20px}.sg img{width:76px;height:76px}}
   .insp-nav button{width:44px;height:44px;border:1px solid rgba(35,36,31,.25);background:none;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .35s,border-color .35s,opacity .35s;padding:0}
   .insp-nav button:hover{background:rgba(35,36,31,.05);border-color:var(--jade)}
   .insp-nav button[disabled]{opacity:.3;cursor:default}
@@ -594,9 +606,6 @@
       <p class="eyebrow">Journeys</p>
       <h2>Begin with a journey</h2>
       <p>Curated retreats across Korea, built around the wellness and heritage of the country, and the quieter places most visitors never reach. Each one is a starting point, composed around you.</p>
-      <p class="insp-guide"><a href="guides/first-snow-korea">Seoul's first snow fell on 8 November. Track the snow &rsaquo;</a></p>
-      <p class="insp-guide"><a href="guides/christmas-in-seoul">Christmas in Seoul 2026: markets, lights and cakes &rsaquo;</a></p>
-      <p class="insp-guide"><a href="guides/korea-in-december">Planning for winter? Read Korea in December 2026 &rsaquo;</a></p>
       <div class="insp-nav">
         <button type="button" id="insp-prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
         <button type="button" id="insp-next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
@@ -646,6 +655,17 @@
 
     </div>
   </div>
+  <div class="season reveal">
+    <div class="season-head">
+      <p class="eyebrow">Seasonal guides</p>
+      <p>Our notes on Korea this winter.</p>
+    </div>
+    <div class="season-list">
+      <a class="sg" href="guides/first-snow-korea"><img src="images/w/winter-seorak-1000.webp" alt="Snow over the peaks of Seoraksan" loading="lazy" width="1000" height="1000"><div><h3>First Snow in Korea</h3><p>Where and when the snow falls</p></div></a>
+      <a class="sg" href="guides/christmas-in-seoul"><img src="images/w/xmas-changdeok-pine-1000.webp" alt="A pine at Changdeokgung Palace in winter" loading="lazy" width="1000" height="1000"><div><h3>Christmas in Seoul</h3><p>Markets, lights and cakes</p></div></a>
+      <a class="sg" href="guides/korea-in-december"><img src="images/w/winter-hanok-1000.webp" alt="Snow over the hanok roofs of Seoul" loading="lazy" width="1000" height="1000"><div><h3>Korea in December</h3><p>Weather, snow and what to do</p></div></a>
+    </div>
+  </div>
 </section>
 
 <section id="reviews" aria-label="Reviews from IEUM guests">
@@ -688,7 +708,6 @@
         <li><strong>Insider access.</strong> Years of relationships let us work with the best partners in the country for every experience.</li>
         <li><strong>Personal curation.</strong> Each journey is designed around you, in Seoul and far beyond it.</li>
       </ul>
-      <p class="about-why-link"><a href="private-journeys#why">Why guests choose IEUM &rsaquo;</a></p>
       <div class="fold" id="fold-about">
         <p>Ieum, 이음, means connection. To Korea's people, culture, and nature, and to the life you return to. Wellness sits at the centre of every journey we design, woven through Korea's culture, beauty, and cuisine, whatever shape the trip takes: a family holiday, a milestone celebration, or time alone.</p>
         <p>The result is a true vacation, the kind you do not need another vacation to recover from. No researching. No mapping out routes. No comparing options or chasing reservations. Every day is planned around you and handled for you, from the driver waiting at arrivals to the table held weeks in advance. You come home rested, refreshed, and rejuvenated.</p>
