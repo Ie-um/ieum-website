@@ -253,7 +253,7 @@
   .sent{grid-column:1/-1;color:#C9D5CD;font-size:.95rem;line-height:1.8;display:none}
   .sent.on{display:block}
   footer .photo-credit{margin-top:20px;font-size:.55rem;letter-spacing:.04em;text-transform:none;color:#5F7A6E}
-  @media (max-width:860px){.contact-grid{grid-template-columns:1fr;gap:48px}form{grid-template-columns:1fr}}
+  @media (max-width:900px){.contact-grid{grid-template-columns:1fr;gap:48px}form{grid-template-columns:1fr}}
   .gsec .gtext{max-width:980px}
   .xmas{background:var(--ivory)}
   .xlink{margin-top:34px}
@@ -312,6 +312,16 @@
   .pnum .kr{font-size:.95rem;letter-spacing:.06em}
   .pillar dl{margin-top:30px}
   .pillar{scroll-margin-top:96px}
+  .pillar .esplit-grid{grid-template-areas:"head shot" "body shot";grid-template-rows:auto 1fr;align-items:start;row-gap:0}
+  .pillar.flip .esplit-grid{grid-template-areas:"shot head" "shot body"}
+  .pillar .phead{grid-area:head}
+  .pillar .pbody{grid-area:body}
+  .pillar .eshot{grid-area:shot;margin-top:6px}
+  @media (max-width:900px){
+    .pillar .esplit-grid,.pillar.flip .esplit-grid{grid-template-columns:1fr;grid-template-areas:"head" "shot" "body";grid-template-rows:auto;row-gap:0}
+    .pillar .eshot{margin:0 0 30px}
+    .pillar .phead h2{margin-bottom:24px}
+  }
   .say{font-family:var(--display);font-style:italic;font-weight:300;letter-spacing:.02em;text-transform:none;white-space:nowrap;color:var(--stone)}
   .arc-say{display:block;font-size:.95rem;margin-top:2px}
   .pnum .say{font-size:.95rem;margin-left:6px}
@@ -474,9 +484,11 @@
 <section class="esplit pillar" id="balance">
   <div class="wrap">
     <div class="esplit-grid">
-      <div class="esplit-txt">
+      <div class="phead">
         <p class="pnum">01 &nbsp;<span class="kr">균형</span><span class="say">gyoon·hyung</span></p>
         <h2>Balance</h2>
+      </div>
+      <div class="pbody">
         <p>Most of us carry small imbalances without noticing them: one shoulder working harder than the other, a hip that has learned to compensate, sleep that never fully restores. We find them in two ways: a licensed doctor of Korean medicine reads your pulse and posture, and a full health screening adds the view of modern medicine. Every treatment then follows what the reading found.</p>
         <dl>
           <div><dt>A full reading and checkup</dt><dd>Pulse, posture and your <span class="kr">사상체질</span> <span class="say">sah·sahng cheh·jil</span>, your place among the four body constitutions unique to Korean medicine, read by a licensed doctor with an interpreter beside you. A comprehensive health screening at a leading Seoul hospital completes the picture in a single morning.</dd></div>
@@ -494,9 +506,11 @@
 <section class="esplit flip pillar xmas" id="emptying">
   <div class="wrap">
     <div class="esplit-grid">
-      <div class="esplit-txt">
+      <div class="phead">
         <p class="pnum">02 &nbsp;<span class="kr">비움</span><span class="say">bee·oom</span></p>
         <h2>Emptying</h2>
+      </div>
+      <div class="pbody">
         <p>Koreans speak of <span class="kr">비움의 미학</span> <span class="say">(bee·oom·eh mee·hak)</span>, the beauty of emptying. It means letting go of what the body and mind no longer need, through heat, water, breath and quiet, until there is room to breathe again.</p>
         <dl>
           <div><dt><span class="kr">세신</span> Sesin <span class="say">seh·sheen</span></dt><dd>The traditional Korean body scrub at a bathhouse, which leaves the skin renewed from head to toe.</dd></div>
@@ -515,9 +529,11 @@
 <section class="esplit pillar" id="replenish">
   <div class="wrap">
     <div class="esplit-grid">
-      <div class="esplit-txt">
+      <div class="phead">
         <p class="pnum">03 &nbsp;<span class="kr">채움</span><span class="say">cheh·oom</span></p>
         <h2>Replenish</h2>
+      </div>
+      <div class="pbody">
         <p>Once there is space, you fill it with what nourishes body and soul. Koreans have long eaten by the season, trusting that food at its peak carries the most energy from the earth.</p>
         <dl>
           <div><dt>A traditional Korean sound bath</dt><dd>Breath work and yoga in complete darkness, then an hour lying still as the geomungo zither is played around you, or the deep hum of <span class="kr">방짜유기</span> <span class="say">bahng·jja yoo·gee</span> brass bowls, hand forged by a master artisan.</dd></div>
