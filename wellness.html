@@ -328,6 +328,18 @@
   .lede .say{font-size:.95em}
   .pillar dt .say{font-size:.95em;margin-left:4px}
   @media (max-width:900px){.arc{padding:44px 0}.arc-list{grid-template-columns:1fr}.arc-list li{border-left:0;border-top:1px solid var(--hairline)}.arc-list li:first-child{border-top:0}.arc-list a{padding:28px 16px}}
+  .wband{margin:0;padding:0}
+  .wband-img{width:100%;height:clamp(340px,72vh,780px);background-size:cover;background-color:var(--ivory)}
+  .wcap{max-width:1200px;margin:12px auto 0;padding:0 6vw;font-size:.72rem;letter-spacing:.08em;color:#6A6A62}
+  .wpair-sec{padding:70px 0 20px}
+  .wpair-sec .wrap{max-width:1200px}
+  .wpair{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:end}
+  .wpair figure{margin:0}
+  .wpair figure:nth-child(2) .wpimg{aspect-ratio:4/5}
+  .wpimg{aspect-ratio:3/2;background-size:cover;background-position:center;background-color:var(--ivory)}
+  .wpair figcaption{font-size:.72rem;letter-spacing:.08em;color:#6A6A62;margin-top:12px}
+  .wpair.one{grid-template-columns:minmax(0,760px);justify-content:center}
+  @media (max-width:900px){.wband-img{height:56vh}.wpair{grid-template-columns:1fr;gap:28px}.wpair figure:nth-child(2) .wpimg{aspect-ratio:3/2}.wpair-sec{padding:48px 0 10px}}
 </style>
 <script type="application/ld+json">
 {
@@ -446,7 +458,7 @@
 </nav>
 
 <section class="ehero">
-  <div class="eposter" role="img" aria-label="The painted halls of Guinsa temple rising among autumn trees in the mountains of Danyang" style="background-position:center 40%" data-bg="images/w/guinsa-temple"></div>
+  <video id="w-hero-video" autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/videos/31801694/pexels-photo-31801694.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" aria-label="Mist drifting over granite peaks beyond the painted eaves of a Korean temple"></video>
 </section>
 
 <section class="etitle">
@@ -470,6 +482,8 @@
     </div>
   </div>
 </section>
+
+<section class="wband"><div class="wband-img" role="img" aria-label="The painted halls of Guinsa temple rising among autumn trees in the mountains of Danyang" style="background-position:center 40%" data-bg="images/w/guinsa-temple"></div><p class="wcap">Guinsa, in the mountains of Danyang</p></section>
 
 <section class="arc xmas" aria-label="The three pillars of IEUM wellness">
   <div class="wrap">
@@ -503,6 +517,8 @@
   </div>
 </section>
 
+<section class="wpair-sec"><div class="wrap"><div class="wpair"><figure><div class="wpimg" role="img" aria-label="An open temple courtyard and green mountains framed by painted eaves at Donguibogam Village" data-bg="images/w/w-donguibogam-court"></div><figcaption>Donguibogam Village, Sancheong, home of Korean medicine</figcaption></figure><figure><div class="wpimg" role="img" aria-label="A hanok among tall cypress trees and stone paths in a healing forest" data-bg="images/w/w-cypress-hanok"></div><figcaption>The cypress healing forest of Jangheung</figcaption></figure></div></div></section>
+
 <section class="esplit flip pillar xmas" id="emptying">
   <div class="wrap">
     <div class="esplit-grid">
@@ -526,6 +542,8 @@
   </div>
 </section>
 
+<section class="wpair-sec"><div class="wrap"><div class="wpair"><figure><div class="wpimg" role="img" aria-label="Looking up through tall trees to a pale sky" data-bg="images/w/w-forest-canopy"></div><figcaption>Beneath the old trees at Songgwangsa, Suncheon</figcaption></figure><figure><div class="wpimg" role="img" aria-label="Guests resting on mats in a candlelit vaulted hall during a sound session" data-bg="images/w/raum-hall"></div><figcaption>A traditional Korean sound bath in a vaulted hall</figcaption></figure></div></div></section>
+
 <section class="esplit pillar" id="replenish">
   <div class="wrap">
     <div class="esplit-grid">
@@ -548,6 +566,10 @@
     </div>
   </div>
 </section>
+
+<section class="wpair-sec"><div class="wrap"><div class="wpair one"><figure><div class="wpimg" role="img" aria-label="Korean traditional teas and sweets served on a woven tray" data-bg="images/w/w-traditional-tea"></div><figcaption>Korean teas chosen for the body</figcaption></figure></div></div></section>
+
+<section class="wband"><div class="wband-img" role="img" aria-label="A hanok courtyard framed by weathered wooden gates at Namsa Yedam Village" style="background-position:center" data-bg="images/w/w-namsa-doors"></div><p class="wcap">Namsa Yedam Village, Sancheong</p></section>
 
 <section class="esplit gsec xmas" id="journey">
   <div class="wrap">
@@ -605,7 +627,7 @@
   <div class="biz-info">
     <span>IEUM Concierge LLC, New York</span>
   </div>
-  <p class="photo-credit">사진 출처 &copy;한국관광공사 &middot; Unsplash</p>
+  <p class="photo-credit">사진 출처 &copy;한국관광공사 &middot; Unsplash &middot; Pexels</p>
 </footer>
 
 <script>
@@ -971,6 +993,18 @@
     });
     document.addEventListener('click',function(e){if(e.target!==inp&&!p.contains(e.target))close();});
   });
+})();
+</script>
+<script>
+/* Wellness hero: misty temple eaves, looping. Smaller file on phones; still poster if motion is reduced. */
+(function(){
+  var v=document.getElementById('w-hero-video'); if(!v) return;
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ v.removeAttribute('autoplay'); return; }
+  var small=window.innerWidth<=900;
+  var src=document.createElement('source');
+  src.src=small?'https://videos.pexels.com/video-files/31801694/13548809_1280_720_24fps.mp4':'https://videos.pexels.com/video-files/31801694/13548812_1920_1080_24fps.mp4';
+  src.type='video/mp4'; v.appendChild(src); v.load();
+  var p=v.play(); if(p&&p.catch) p.catch(function(){});
 })();
 </script>
 </body>
