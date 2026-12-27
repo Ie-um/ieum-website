@@ -489,6 +489,14 @@
   .only b{display:block;font-family:var(--utility);font-weight:400;font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:var(--jade);margin-bottom:4px}
   .only-lead{max-width:640px;margin:22px auto 0;text-align:center;font-size:.95rem;line-height:1.75;color:#4A4A43}
   .only-lead b{display:block;font-family:var(--utility);font-weight:400;font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--jade);margin-bottom:6px}
+  .pj-fold{border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);margin:6px 0 22px}
+  .pj-fold>summary{list-style:none;cursor:pointer;position:relative;padding:16px 36px 16px 0;font-family:var(--display);font-size:1.12rem;color:var(--ink);outline:none;transition:color .3s}
+  .pj-fold>summary::-webkit-details-marker{display:none}
+  .pj-fold>summary::after{content:'+';position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:1.3rem;font-weight:300;color:var(--jade)}
+  .pj-fold[open]>summary::after{content:'\2212'}
+  .pj-fold>summary:hover{color:var(--jade)}
+  .pj-txt .pj-fold p{margin:0 0 12px}
+  .pj-fold ul{margin:0 0 14px;padding-left:18px;color:#4A4A43;line-height:1.85;font-size:.95rem}
 </style>
 <script type="application/ld+json">
 {
@@ -568,7 +576,8 @@
         <h2>A journey that is yours alone</h2>
         <p>Most travel to Korea follows the same few paths. We will take you to the places worth seeing, and then further, to the Korea most visitors never reach.</p>
         <p>Before anything is booked, we learn how you travel: slow mornings or early starts, a skincare clinic in Gangnam or a temple in the mountains, a first visit or a return.</p>
-        <p>Then the logistics disappear. A driver who knows where to be, a table that does not take online reservations, a guide who explains what you are looking at.</p>
+        <p>Then the logistics disappear. A driver who knows where to be, a table that does not take online reservations, a guide who explains what you are looking at. Some moments we create for you alone, and they exist nowhere else.</p>
+        <details class="pj-fold"><summary>Why the real Korea is hard to reach alone</summary><p>The places Koreans love most were never made for visitors. They rarely appear in English, and they ask for what a traveller does not have:</p><ul><li>reservations by phone in Korean, or through Korean apps</li><li>a Korean mobile number to verify, and a deposit by local bank transfer</li><li>a car and a driver, far from the train lines</li></ul><p>We open those doors and hold each place in your name.</p></details>
         <p><strong>Across the whole of Korea, not only Seoul</strong>, in every season, for a few days or a few weeks.</p>
       </div>
       <div class="pj-shot" role="img" aria-label="A restored hanok with tiled roofs and wooden doors" data-bg="images/w/about-sangchonjae"></div>
