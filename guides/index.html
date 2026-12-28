@@ -301,6 +301,9 @@
   .mp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
   #contact .mp .mp-flex,.snow-card .mp .mp-flex,form .mp .mp-flex{display:block;width:100%;margin-top:8px;border-top:1px solid rgba(35,36,31,.1);padding:11px 0 6px;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
   input[name=dates]{cursor:pointer}
+  @media (min-width:901px){.subnav-j.two{display:grid;grid-template-columns:auto auto;min-width:440px;padding:14px 6px}}
+  nav .navlinks .subnav .sub-col{display:flex;flex-direction:column}
+  nav .navlinks .subnav .sub-h{display:block;padding:8px 26px 6px;font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;color:var(--jade);opacity:1}
 </style>
 </head>
 <body>
@@ -315,32 +318,28 @@
     <span></span><span></span><span></span>
   </button>
   <div class="navlinks" id="navlinks">
-    <a href="../#about">About</a>
     <a href="/wellness">Wellness</a>
     <span class="has-sub">
       <a href="../#inspired">Journeys</a>
-      <span class="subnav subnav-j">
-        <a href="../journeys/wellness-retreat">Wellness Retreat</a>
-        <a href="../journeys/temple-cuisine">Plant-Based Culinary</a>
-        <a href="../journeys/sound-and-craft">Restorative Sound</a>
-        <a href="../journeys/winter-retreat">Winter Retreat</a>
-        <a href="../journeys/korea-in-bloom">Korea in Bloom</a>
-        <a href="../journeys/family-travel">Family Journeys</a>
-        <a href="../journeys/milestone-journeys">Milestone Journeys</a>
-        <a href="../journeys/group-journeys">Group Journeys</a>
+      <span class="subnav subnav-j two">
+        <span class="sub-col"><span class="sub-h">Themes</span>
+          <a href="../private-journeys">Private Journeys</a>
+          <a href="../journeys/wellness-retreat">Wellness Retreat</a>
+          <a href="../journeys/winter-retreat">Winter Retreat</a>
+          <a href="../journeys/korea-in-bloom">Korea in Bloom</a>
+          <a href="../journeys/temple-cuisine">Plant-Based Culinary</a>
+          <a href="../journeys/sound-and-craft">Restorative Sound</a>
+        </span>
+        <span class="sub-col"><span class="sub-h">Occasions</span>
+          <a href="../journeys/family-travel">Family Journeys</a>
+          <a href="../journeys/milestone-journeys">Milestone Journeys</a>
+          <a href="../journeys/group-journeys">Group Journeys</a>
+          <a href="../corporate-events">Corporate Events</a>
+        </span>
       </span>
     </span>
-    <a href="../#themes">Experiences</a>
     <a href="./" class="current">Guides</a>
-    <span class="has-sub">
-      <a href="../#services">Services</a>
-      <span class="subnav">
-        <a href="../private-journeys">Private Journeys</a>
-        <a href="../corporate-events">Corporate Events</a>
-        <a href="../consulting">Consulting</a>
-      </span>
-    </span>
-    <a href="../faq">FAQ</a>
+    <a href="../#about">About</a>
     <a class="cta" href="../#contact">Contact</a>
   </div>
 </nav>
@@ -462,7 +461,7 @@
   <span class="fthread" aria-hidden="true"></span>
   <span class="mark"><img src="https://ie-um.com/images/logo/ieum-mark-cream.svg" alt="IEUM Concierge"></span>
   IEUM Concierge &middot; Seoul &amp; New York &middot; &copy; 2026
-  <div class="guides-link"><a href="./">Guides</a> &nbsp;&middot;&nbsp; <a href="../cookie-policy">Cookies</a> &nbsp;&middot;&nbsp; <a href="../trade">For travel advisers</a></div>
+  <div class="guides-link"><a href="./">Guides</a> &nbsp;&middot;&nbsp; <a href="../#themes">Experiences</a> &nbsp;&middot;&nbsp; <a href="../faq">FAQ</a> &nbsp;&middot;&nbsp; <a href="../consulting">Consulting</a> &nbsp;&middot;&nbsp; <a href="../cookie-policy">Cookies</a> &nbsp;&middot;&nbsp; <a href="../trade">For travel advisers</a></div>
   <div class="biz-info">
     <span>IEUM Concierge LLC, New York</span>
   </div>
