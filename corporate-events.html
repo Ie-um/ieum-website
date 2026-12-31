@@ -347,6 +347,11 @@
   @media (min-width:901px){.subnav-j.two{display:grid;grid-template-columns:auto auto;min-width:440px;padding:14px 6px}}
   nav .navlinks .subnav .sub-col{display:flex;flex-direction:column}
   nav .navlinks .subnav .sub-h{display:block;padding:8px 26px 6px;font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;color:var(--jade);opacity:1}
+  .trio{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;margin:56px 0 72px}
+  .trio img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+  .trio .tall{aspect-ratio:3/4}
+  .pband{display:block;width:100%;height:clamp(300px,52vh,560px);object-fit:cover}
+  @media (max-width:900px){.trio{grid-template-columns:1fr 1fr;gap:16px;margin:40px 0 52px}.trio .tall{grid-column:1/-1;order:-1;aspect-ratio:4/5}}
 </style>
 </head>
 <body>
@@ -464,6 +469,12 @@
       <h2>The two ways companies work with us</h2>
       <p>One brings your own people to Korea. The other brings your clients to you, here. They are planned differently, and we run both.</p>
     </div>
+    <div class="trio reveal">
+      <img src="images/w/kto-temple-food-spread-1000.webp" srcset="images/w/kto-temple-food-spread-1000.webp 1000w, images/w/kto-temple-food-spread-1800.webp 1800w" sizes="(max-width:900px) 100vw, 380px" alt="A full temple cuisine table seen from above" width="1000" height="667" loading="lazy">
+      <img class="tall" src="images/w/kto-hanok-gate-1000.webp" srcset="images/w/kto-hanok-gate-1000.webp 1000w, images/w/kto-hanok-gate-1800.webp 1800w" sizes="(max-width:900px) 100vw, 380px" alt="A tiled hanok gate opening onto a second gate and a garden path" width="1000" height="1251" loading="lazy">
+      <img src="images/w/kto-hanok-room-1000.webp" srcset="images/w/kto-hanok-room-1000.webp 1000w, images/w/kto-hanok-room-1800.webp 1800w" sizes="(max-width:900px) 100vw, 380px" alt="A quiet hanok room with paper doors opening onto a tiled courtyard in Seoul" width="1000" height="1062" loading="lazy">
+    </div>
+
 
     <div class="section-head sub reveal">
       <p class="eyebrow">One</p>
@@ -502,6 +513,8 @@
     </div>
   </div>
 </section>
+
+<img class="pband" style="object-position:center 5%" src="images/w/kto-palace-music-1800.webp" srcset="images/w/kto-palace-music-1000.webp 1000w, images/w/kto-palace-music-1800.webp 1800w, images/w/kto-palace-music-2800.webp 2800w" sizes="100vw" alt="Musicians in red court robes playing in the courtyard of Gyeongbokgung Palace" width="1800" height="1020" loading="lazy">
 
 <section id="process">
   <div class="wrap">
