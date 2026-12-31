@@ -317,6 +317,8 @@
   .wpair figure{margin:0;min-width:0}
   .wpimg{width:100%;height:clamp(340px,36vw,540px);background-size:cover;background-position:center;background-color:var(--ivory)}
   .wpimg.archive{height:auto;aspect-ratio:608/493;filter:sepia(.12)}
+  .wpair.even{grid-template-columns:1fr 1fr}
+  .wpair.even .wpimg{height:auto;aspect-ratio:608/493}
   .wpair figcaption{margin-top:14px;font-family:var(--utility);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:#7A7A70}
   .wpair figcaption .lic{display:block;margin-top:6px;letter-spacing:.04em;text-transform:none;font-size:.62rem}
   .eclose{padding-bottom:90px}
@@ -325,7 +327,7 @@
     .pillar .esplit-grid,.pillar.flip .esplit-grid{grid-template-columns:1fr;grid-template-areas:"head" "shot" "body";grid-template-rows:auto;row-gap:0}
     .pillar .eshot{margin:0 0 30px;position:static}
     .pillar .phead h2{margin-bottom:24px}
-    .wpair{grid-template-columns:1fr;row-gap:30px}.wpimg{height:auto;aspect-ratio:4/3}.wpair-sec{padding:6px 0 48px}
+    .wpair,.wpair.even{grid-template-columns:1fr;row-gap:30px}.wpimg{height:auto;aspect-ratio:4/3}.wpair-sec{padding:6px 0 48px}
     .eclose{padding-bottom:60px}
   }
 </style>
@@ -474,7 +476,7 @@
   </div>
 </section>
 
-<section class="wpair-sec xmas"><div class="wrap"><div class="wpair"><figure><div class="wpimg" role="img" aria-label="A Jeju haenyeo diving beside her orange float, fins raised above the blue sea" style="background-position:center 55%" data-bg="../images/w/sound-haenyeo-dive"></div><figcaption>A haenyeo diving off Jeju</figcaption></figure><figure><div class="wpimg archive" role="img" aria-label="Ganggangsullae circle dance: women in hanbok dancing hand in hand around a stone pagoda at Gyeongbokgung Palace, 1961" data-bg="../images/w/sound-ganggangsullae-1961"></div><figcaption>Ganggangsullae at Gyeongbokgung, 1961<span class="lic">Photo: 한국정책방송원 (KTV), via 공유마당, 공공누리 제1유형</span></figcaption></figure></div></div></section>
+<section class="wpair-sec xmas"><div class="wrap"><div class="wpair even"><figure><div class="wpimg" role="img" aria-label="A Jeju haenyeo diving beside her orange float, fins raised above the blue sea" style="background-position:center 55%" data-bg="../images/w/sound-haenyeo-dive"></div><figcaption>A haenyeo diving off Jeju</figcaption></figure><figure><div class="wpimg archive" role="img" aria-label="Ganggangsullae circle dance: women in hanbok dancing hand in hand around a stone pagoda at Gyeongbokgung Palace, 1961" data-bg="../images/w/sound-ganggangsullae-1961"></div><figcaption>Ganggangsullae at Gyeongbokgung, 1961<span class="lic">Photo: 한국정책방송원 (KTV), via 공유마당, 공공누리 제1유형</span></figcaption></figure></div></div></section>
 
 <div class="ebleed" role="img" aria-label="The bridges and silk tassels of a geomungo" data-bg="../images/w/sound-geomungo"></div>
 
