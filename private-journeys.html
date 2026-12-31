@@ -429,27 +429,27 @@
   .call-link:hover,.call-link:focus-visible{border-color:var(--ivory)}
   @media (max-width:860px){.contact-grid{grid-template-columns:1fr;gap:48px}form{grid-template-columns:1fr}}
   #reviews{background:var(--ivory)}
-  .rv-grid{display:flex;gap:2px;background:var(--hairline);max-width:1100px;margin:0 auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  #reviews{overflow:hidden}
+  .rv-grid{--edge:max(6vw,calc(50vw - 600px + 6vw));display:flex;gap:clamp(28px,4.4vw,64px);width:100vw;margin-left:calc(50% - 50vw);padding:0 var(--edge);scroll-padding:0 var(--edge);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab}
   .rv-grid::-webkit-scrollbar{display:none}
-  .rv-grid>.rv{flex:0 0 calc((100% - 4px)/3);scroll-snap-align:start}
-  .rv-grid{scroll-behavior:smooth;overscroll-behavior-x:contain}
-  .rv-grid:focus-visible{outline:1px solid var(--jade);outline-offset:8px}
-  .rv-nav{display:flex;justify-content:center;gap:10px;margin-top:44px}
-  .rv-nav button{width:44px;height:44px;border:1px solid rgba(35,36,31,.25);background:none;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .35s,border-color .35s,opacity .35s;padding:0}
-  .rv-nav button:hover,.rv-nav button:focus-visible{background:rgba(35,36,31,.05);border-color:var(--jade)}
-  .rv-nav button[disabled]{opacity:.3;cursor:default}
-  .rv-nav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.2}
-  @media (prefers-reduced-motion:reduce){.rv-grid{scroll-behavior:auto}}
-  @media (max-width:900px){.rv-nav{display:none}}
-  .rv{margin:0;background:var(--ivory);padding:46px 32px;display:flex;flex-direction:column;transition:background .5s}
-  .rv:hover{background:var(--paper)}
+  .rv-grid>*{flex:0 0 clamp(270px,27vw,372px);scroll-snap-align:start}
+  .rv-grid.held{scroll-snap-type:none}
+  .rv-grid.drag{cursor:grabbing;user-select:none;-webkit-user-select:none}
+  .rv-grid.drag a{pointer-events:none}
+  .rv-grid:focus{outline:none}
+  .rv-grid:focus-visible+.rv-line span{background:var(--jade);height:2px}
+  .rv-line{width:min(420px,60vw);margin:64px auto 0;padding:14px 0;cursor:pointer;touch-action:none}
+  .rv-line::before{content:"";display:block;height:1px;background:var(--hairline)}
+  .rv-line span{display:block;height:1px;margin-top:-1px;background:var(--ink);transform-origin:left;will-change:transform}
+  @media (max-width:900px){.rv-grid>*{flex:0 0 78%}.rv-line{margin-top:40px}}
+  .rv{margin:0;border-top:1px solid var(--hairline);padding:30px 0 0;display:flex;flex-direction:column;transition:border-color .5s}
+  .rv:hover{border-top-color:var(--jade)}
   .rv-stars{color:var(--jade);font-size:.72rem;letter-spacing:.3em;margin-bottom:14px}
   .rv h3{font-family:var(--display);font-weight:400;font-size:1.25rem;margin-bottom:10px}
   .rv blockquote{margin:0;font-size:.85rem;color:#5A5A52;line-height:1.75;flex:1}
   .rv figcaption{margin-top:18px;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--jade)}
   .rv figcaption a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}
   .rv figcaption a:hover{border-bottom-color:currentColor}
-  @media (max-width:900px){.rv{padding:34px 24px}}
   @media (max-width:900px){
     .rv-grid{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:2px;margin-right:-6vw;padding-right:6vw}
     .rv-grid::-webkit-scrollbar{display:none}
@@ -660,7 +660,7 @@
       <h2>Hear it from our guests</h2>
       <p>Words from guests we have looked after.</p>
     </div>
-    <div class="rv-grid reveal" tabindex="0" role="region" aria-label="Guest reviews, scroll sideways for more">
+    <div class="rv-grid reveal" tabindex="0" role="region" aria-label="Guest reviews, drag or use the arrow keys for more">
       <figure class="rv">
         <div class="rv-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
         <h3>Best Korean experience curator ever</h3>
@@ -698,10 +698,7 @@
         <figcaption><a href="https://www.trustpilot.com/reviews/6b30290b6120c0ab168036e2" target="_blank" rel="noopener">Andia &middot; Seoul &middot; November 2026</a></figcaption>
       </figure>
     </div>
-    <div class="rv-nav">
-      <button type="button" class="rv-prev" aria-label="Previous reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
-      <button type="button" class="rv-next" aria-label="More reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
-    </div>
+    <div class="rv-line" aria-hidden="true"><span></span></div>
   </div>
 </section>
 
@@ -1185,17 +1182,6 @@
 })();
 </script>
 <script src="/js/email-suggest.js?v=2" defer></script>
-<script>
-(function(){
-  var rail=document.querySelector('#reviews .rv-grid');if(!rail)return;
-  var prev=document.querySelector('#reviews .rv-prev'),next=document.querySelector('#reviews .rv-next');
-  function step(){var c=rail.firstElementChild;if(!c)return rail.clientWidth;var g=parseFloat(getComputedStyle(rail).columnGap)||0;return c.getBoundingClientRect().width+g}
-  function sync(){var max=rail.scrollWidth-rail.clientWidth-2;prev.disabled=rail.scrollLeft<=2;next.disabled=rail.scrollLeft>=max;document.querySelector('#reviews .rv-nav').style.visibility=max<=0?'hidden':''}
-  prev.addEventListener('click',function(){rail.scrollBy({left:-step(),behavior:'smooth'})});
-  next.addEventListener('click',function(){rail.scrollBy({left:step(),behavior:'smooth'})});
-  rail.addEventListener('keydown',function(e){if(e.target!==rail)return;if(e.key==='ArrowRight'){e.preventDefault();rail.scrollBy({left:step()})}else if(e.key==='ArrowLeft'){e.preventDefault();rail.scrollBy({left:-step()})}});
-  rail.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);sync();
-})();
-</script>
+<script src="/js/reviews-rail.js?v=1" defer></script>
 </body>
 </html>
