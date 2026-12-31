@@ -513,6 +513,11 @@
   @media (min-width:901px){.subnav-j.two{display:grid;grid-template-columns:auto auto;min-width:440px;padding:14px 6px}}
   nav .navlinks .subnav .sub-col{display:flex;flex-direction:column}
   nav .navlinks .subnav .sub-h{display:block;padding:8px 26px 6px;font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;color:var(--jade);opacity:1}
+  .trio{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;margin:56px 0 72px}
+  .trio img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+  .trio .tall{aspect-ratio:3/4}
+  .pband{display:block;width:100%;height:clamp(300px,52vh,560px);object-fit:cover}
+  @media (max-width:900px){.trio{grid-template-columns:1fr 1fr;gap:16px;margin:40px 0 52px}.trio .tall{grid-column:1/-1;order:-1;aspect-ratio:4/5}}
 </style>
 <script type="application/ld+json">
 {
@@ -592,7 +597,7 @@
         <details class="pj-fold"><summary>Why the real Korea is hard to reach alone</summary><p>The places Koreans love most were never made for visitors. They rarely appear in English, and they ask for what a traveller does not have:</p><ul><li>reservations by phone in Korean, or through Korean apps</li><li>a Korean mobile number to verify, and a deposit by local bank transfer</li><li>a car and a driver, far from the train lines</li></ul><p>We open those doors and hold each place in your name.</p></details>
         <p><strong>Across the whole of Korea, not only Seoul</strong>, in every season, for a few days or a few weeks.</p>
       </div>
-      <div class="pj-shot" role="img" aria-label="A restored hanok with tiled roofs and wooden doors" data-bg="images/w/about-sangchonjae"></div>
+      <div class="pj-shot" role="img" aria-label="A tiled hanok gate opening onto a second gate and a garden path" data-bg="images/w/kto-hanok-gate"></div>
     </div>
     <p class="sec-cta reveal"><a href="#contact">Plan your journey</a></p>
   </div>
@@ -604,6 +609,11 @@
       <p class="eyebrow">Difference</p>
       <h2>Why guests choose IEUM</h2>
       <p>We bring the standard of VIP hospitality to Korea. Our partners are the best in the country, and every journey is made for you alone.</p>
+    </div>
+    <div class="trio reveal">
+      <img src="images/w/kto-temple-plate-1000.webp" srcset="images/w/kto-temple-plate-1000.webp 1000w, images/w/kto-temple-plate-1800.webp 1800w" sizes="(max-width:900px) 100vw, 380px" alt="Three small temple cuisine bites on a white porcelain block" width="1000" height="1000" loading="lazy">
+      <img class="tall" src="images/w/kto-hanbok-tea-1000.webp" srcset="images/w/kto-hanbok-tea-1000.webp 1000w, images/w/kto-hanbok-tea-1800.webp 1800w" sizes="(max-width:900px) 100vw, 380px" alt="Hands in hanbok sleeves pouring tea from white porcelain" width="1000" height="1335" loading="lazy">
+      <img src="images/w/sound-tassels-1000.webp" srcset="images/w/sound-tassels-1000.webp 1000w, images/w/sound-tassels-1800.webp 1800w" sizes="(max-width:900px) 100vw, 380px" alt="The bridges and silk tassels of a geomungo, close" width="800" height="1000" loading="lazy">
     </div>
     <div class="why-grid reveal"><div class="why-c"><span class="n">i.</span><h3>A VIP Standard</h3><p>Our team has designed and run complete hospitality programs for VIP and celebrity guests at Paris Fashion Week and New York&rsquo;s most exclusive events. We bring that same standard to every journey in Korea.</p></div><div class="why-c"><span class="n">ii.</span><h3>Insider Access</h3><p>Years of relationships let us work with the best partners in the country for every experience. You might take a seat at the counter of a Culinary Class Wars chef, shape porcelain with a Korea Master Craftsman or sit with a makeup artist trusted by Korea's biggest stars.</p></div><div class="why-c"><span class="n">iii.</span><h3>Personal Curation</h3><p>We design each journey around you, in Seoul and far beyond it. Children, pets, dietary needs and accessibility are all arranged quietly before you land.</p></div></div>
   </div>
@@ -695,7 +705,7 @@
   </div>
 </section>
 
-<div class="pj-band" role="img" aria-label="Autumn maples reflected in the pond at Baekyangsa temple" data-bg="images/w/kto-baekyangsa-pond"></div>
+<div class="pj-band" role="img" aria-label="Old willows mirrored in the still water of Bangokji in Gyeongsan" data-bg="images/w/kto-bangokji"></div>
 
 <section id="includes">
   <div class="wrap">

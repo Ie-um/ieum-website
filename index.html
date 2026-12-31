@@ -526,6 +526,11 @@
   @media (min-width:901px){.subnav-j.two{display:grid;grid-template-columns:auto auto;min-width:440px;padding:14px 6px}}
   nav .navlinks .subnav .sub-col{display:flex;flex-direction:column}
   nav .navlinks .subnav .sub-h{display:block;padding:8px 26px 6px;font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;color:var(--jade);opacity:1}
+  .trio{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;margin:56px 0 72px}
+  .trio img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+  .trio .tall{aspect-ratio:3/4}
+  .pband{display:block;width:100%;height:clamp(300px,52vh,560px);object-fit:cover}
+  @media (max-width:900px){.trio{grid-template-columns:1fr 1fr;gap:16px;margin:40px 0 52px}.trio .tall{grid-column:1/-1;order:-1;aspect-ratio:4/5}}
 </style>
 </head>
 <body>
@@ -655,7 +660,7 @@
     </a>
 
       <a class="insp" href="journeys/wellness-retreat">
-      <div class="insp-img" role="img" aria-label="Stone steps and earthenware sauce jars beside a temple hall in the mountains of Gongju" data-bgu="https://images.unsplash.com/photo-1664675164531-5b8f727720e5?w=1100&q=80&fm=jpg&fit=crop"></div>
+      <div class="insp-img" role="img" aria-label="A quiet hanok room with paper doors opening onto a tiled courtyard in Seoul" data-bg="images/w/kto-hanok-room"></div>
       <span class="eyebrow">Restore</span>
       <h3>Wellness Retreat</h3>
       <p>A sound bath on Korean strings, a night in a mountain temple, a pine fired sweat kiln and a doctor of Korean medicine. Rituals found only in Korea.</p>
@@ -755,12 +760,20 @@
   </div>
 </section>
 
+<img class="pband" style="object-position:center 8%" src="images/w/kto-naksan-coast-1800.webp" srcset="images/w/kto-naksan-coast-1000.webp 1000w, images/w/kto-naksan-coast-1800.webp 1800w, images/w/kto-naksan-coast-2800.webp 2800w" sizes="100vw" alt="A pavilion on a green cliff above the East Sea at Naksansa temple in Yangyang" width="1800" height="1080" loading="lazy">
+
 <section id="themes">
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow">Experiences</p>
       <h2>Add the moments you wish for</h2>
       <p class="section-sub">Wellness, culture and beauty across Korea, to weave into any journey.</p>
+    </div>
+
+    <div class="trio reveal">
+      <img src="images/w/kto-gujeolpan-1000.webp" srcset="images/w/kto-gujeolpan-1000.webp 1000w, images/w/kto-gujeolpan-1800.webp 1800w" sizes="(max-width:900px) 100vw, 380px" alt="Gujeolpan, a nine compartment platter of colorful fillings and thin crepes" width="1000" height="1000" loading="lazy">
+      <img class="tall" src="images/w/kto-bamboo-gate-1000.webp" srcset="images/w/kto-bamboo-gate-1000.webp 1000w, images/w/kto-bamboo-gate-1800.webp 1800w" sizes="(max-width:900px) 100vw, 380px" alt="A stone path through bamboo to a painted gate at Gyeonggijeon shrine in Jeonju" width="1000" height="1045" loading="lazy">
+      <img src="images/w/kto-tea-pour-1000.webp" srcset="images/w/kto-tea-pour-1000.webp 1000w, images/w/kto-tea-pour-1800.webp 1800w" sizes="(max-width:900px) 100vw, 380px" alt="Green tea poured into a small celadon cup" width="1000" height="998" loading="lazy">
     </div>
 
     <div class="theme reveal">
