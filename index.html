@@ -428,7 +428,18 @@
   #reviews{padding:110px 0;background:var(--ivory)}
   #reviews .rv-head{text-align:center;max-width:640px;margin:0 auto 64px}
   #reviews .rv-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem);margin-top:16px}
-  .rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;max-width:1100px;margin:0 auto}
+  .rv-grid{display:flex;gap:56px;max-width:1100px;margin:0 auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .rv-grid::-webkit-scrollbar{display:none}
+  .rv-grid>.rv-link{flex:0 0 calc((100% - 112px)/3);scroll-snap-align:start}
+  .rv-grid{scroll-behavior:smooth;overscroll-behavior-x:contain}
+  .rv-grid:focus-visible{outline:1px solid var(--jade);outline-offset:8px}
+  .rv-nav{display:flex;justify-content:center;gap:10px;margin-top:44px}
+  .rv-nav button{width:44px;height:44px;border:1px solid rgba(35,36,31,.25);background:none;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .35s,border-color .35s,opacity .35s;padding:0}
+  .rv-nav button:hover,.rv-nav button:focus-visible{background:rgba(35,36,31,.05);border-color:var(--jade)}
+  .rv-nav button[disabled]{opacity:.3;cursor:default}
+  .rv-nav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.2}
+  @media (prefers-reduced-motion:reduce){.rv-grid{scroll-behavior:auto}}
+  @media (max-width:900px){.rv-nav{display:none}}
   .rv{margin:0;display:flex;flex-direction:column;border-top:1px solid var(--hairline);padding-top:30px}
   .rv-stars{color:var(--jade);font-size:.8rem;letter-spacing:.3em;margin-bottom:18px}
   .rv blockquote{margin:0;font-family:var(--display);font-style:italic;font-weight:300;font-size:1.28rem;line-height:1.55;color:var(--ink);flex:1}
@@ -441,7 +452,7 @@
   .rv-more{text-align:center;margin-top:60px;display:flex;justify-content:center;gap:44px;flex-wrap:wrap}
   .rv-more a{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--jade);border-bottom:1px solid rgba(63,107,92,.35);padding-bottom:3px}
   .rv-more a:hover{border-color:var(--jade)}
-  @media (max-width:900px){#reviews{padding:72px 0}.rv-grid{grid-template-columns:1fr;gap:40px}#reviews .rv-head{margin-bottom:44px}.rv blockquote{font-size:1.15rem}}
+  @media (max-width:900px){#reviews{padding:72px 0}.rv-grid{gap:28px;margin-right:-6vw;padding-right:6vw}.rv-grid>.rv-link{flex:0 0 82%}#reviews .rv-head{margin-bottom:44px}.rv blockquote{font-size:1.15rem}}
   /* fold and unfold */
   .js .fold:not(.open){display:none !important}
   .fold-btn{margin-top:30px;display:inline-flex;align-items:center;gap:16px;background:none;border:0;padding:4px 0;cursor:pointer;color:var(--ink);font-family:var(--display);font-style:italic;font-weight:300;font-size:1.15rem;letter-spacing:.01em;text-transform:none}
@@ -680,7 +691,7 @@
       <p class="eyebrow">In their words</p>
       <h2>Hear it from our guests</h2>
     </div>
-    <div class="rv-grid">
+    <div class="rv-grid" tabindex="0" role="region" aria-label="Guest reviews, scroll sideways for more">
       <a class="rv-link" href="https://www.trustpilot.com/reviews/6ab1a1d469fcaaa205cd8aac" target="_blank" rel="noopener" aria-label="Read Amal's review on Trustpilot"><figure class="rv">
         <div class="rv-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
         <blockquote>"It is extremely well curated and I was happy and satisfied from start to finish. I enjoyed Korean traditional sound bath the most and all the rest of the experiences were highly elevated and special."</blockquote>
@@ -711,6 +722,10 @@
         <blockquote>"IEUM offers the game changing plans for Seoul!"</blockquote>
         <figcaption><b>Andia</b> &middot; Seoul &middot; November 2026</figcaption>
       </figure></a>
+    </div>
+    <div class="rv-nav">
+      <button type="button" class="rv-prev" aria-label="Previous reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+      <button type="button" class="rv-next" aria-label="More reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
     </div>
     <p class="rv-more"><a href="#contact">Plan a journey like theirs ›</a></p>
   </div>
@@ -1447,5 +1462,17 @@
 })();
 </script>
 <script src="/js/email-suggest.js?v=2" defer></script>
+<script>
+(function(){
+  var rail=document.querySelector('#reviews .rv-grid');if(!rail)return;
+  var prev=document.querySelector('#reviews .rv-prev'),next=document.querySelector('#reviews .rv-next');
+  function step(){var c=rail.firstElementChild;if(!c)return rail.clientWidth;var g=parseFloat(getComputedStyle(rail).columnGap)||0;return c.getBoundingClientRect().width+g}
+  function sync(){var max=rail.scrollWidth-rail.clientWidth-2;prev.disabled=rail.scrollLeft<=2;next.disabled=rail.scrollLeft>=max;document.querySelector('#reviews .rv-nav').style.visibility=max<=0?'hidden':''}
+  prev.addEventListener('click',function(){rail.scrollBy({left:-step(),behavior:'smooth'})});
+  next.addEventListener('click',function(){rail.scrollBy({left:step(),behavior:'smooth'})});
+  rail.addEventListener('keydown',function(e){if(e.target!==rail)return;if(e.key==='ArrowRight'){e.preventDefault();rail.scrollBy({left:step()})}else if(e.key==='ArrowLeft'){e.preventDefault();rail.scrollBy({left:-step()})}});
+  rail.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);sync();
+})();
+</script>
 </body>
 </html>
